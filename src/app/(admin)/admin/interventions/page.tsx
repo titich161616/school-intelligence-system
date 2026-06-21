@@ -24,7 +24,7 @@ export default function InterventionsPage() {
       </div>
 
       <SectionCard title="Active Intervention Plans">
-        <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800">
+        <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-800">
           <table className="min-w-full text-sm">
             <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-white/[0.03] dark:text-gray-400">
               <tr>

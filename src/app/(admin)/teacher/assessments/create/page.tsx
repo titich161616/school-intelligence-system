@@ -78,9 +78,11 @@ export default function CreateAssessment() {
     if (questions.length === 0) { show("Add at least one question", "error"); return; }
     const chapterName = coverage.replace(/^.*?—\s*/, "");
     const shortSubject = cls.subject === "Mathematics" ? "Math" : cls.subject;
-    const dateLabel = scheduleDate
-      ? new Date(scheduleDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-      : new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const d = scheduleDate ? new Date(scheduleDate) : new Date();
+    const dateLabel =
+      d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) +
+      " · " +
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
     const newA: Assessment = {
       id: `a${Date.now()}`, title: `${chapterName} — ${type}`, cls: `Grade ${cls.grade} ${shortSubject}`,
       type, status: "scheduled", date: dateLabel, questions: questions.length, marks: totalMarks, submissions: 0, avg: null,
@@ -237,7 +239,7 @@ export default function CreateAssessment() {
           <div className="col-span-12 xl:col-span-7">
             <SectionCard title="Publish Settings">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <F label="Schedule date"><input type="date" value={scheduleDate} onChange={(e) => setScheduleDate(e.target.value)} className={selCls} /></F>
+                <F label="Schedule date & time"><input type="datetime-local" value={scheduleDate} onChange={(e) => setScheduleDate(e.target.value)} className={selCls} /></F>
                 <F label="Delivery mode"><select className={selCls}><option>Online</option><option>Printed</option><option>Hybrid</option></select></F>
               </div>
               <div className="mt-4 space-y-3">
@@ -251,7 +253,7 @@ export default function CreateAssessment() {
               <div className="space-y-3 text-sm">
                 <Row k="Assessment" v={`${coverage.replace(/^.*?—\s*/, "")} — ${type}`} />
                 <Row k="Class" v={cls.label} /><Row k="Questions" v={`${questions.length}`} /><Row k="Total marks" v={`${totalMarks}`} />
-                <Row k="Schedule" v={scheduleDate || "Today"} />
+                <Row k="Schedule" v={scheduleDate ? new Date(scheduleDate).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Today (now)"} />
               </div>
               <p className="mt-4 rounded-xl bg-success-50 p-3 text-xs text-success-600 dark:bg-success-500/10 dark:text-success-500">On publish, this assessment is scheduled and appears in your Assessments list.</p>
             </SectionCard>

@@ -26,7 +26,7 @@ export default function GradingPage() {
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-8">
           <SectionCard title="Student Results" action={<span className="text-xs text-gray-400">Showing 1–7 of 24</span>}>
-            <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800">
+            <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-800">
               <table className="min-w-full text-sm">
                 <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-white/[0.03] dark:text-gray-400">
                   <tr>

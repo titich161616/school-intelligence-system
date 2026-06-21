@@ -28,7 +28,7 @@ export default function ComparisonsPage() {
         </div>
         <div className="col-span-12 xl:col-span-5">
           <SectionCard title="Class Benchmark">
-            <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800">
+            <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-800">
               <table className="min-w-full text-sm">
                 <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-white/[0.03] dark:text-gray-400">
                   <tr><th className="px-4 py-3 text-left font-medium">Class</th><th className="px-3 py-3 text-center font-medium">Avg</th><th className="px-3 py-3 text-center font-medium">Wellbeing</th><th className="px-3 py-3"></th></tr>
