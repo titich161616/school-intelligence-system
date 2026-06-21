@@ -21,7 +21,7 @@ export default function WellbeingView({
         <MetricCard tone="brand" label="Confidence" value={`${WELLBEING.confidence}%`} delta={{ value: "3%", up: true }} />
         <MetricCard tone="warning" label="Motivation" value={`${WELLBEING.motivation}%`} delta={{ value: "6%", up: false }} />
         <MetricCard tone="success" label="Engagement" value={`${WELLBEING.engagement}%`} delta={{ value: "2%", up: true }} />
-        <MetricCard tone={riskTone} label="Academic Risk" value={WELLBEING.risk} sub="Composite signal" />
+        <MetricCard tone={riskTone} label="Academic Stress" value={`${WELLBEING.academicStress}%`} sub={`Academic risk: ${WELLBEING.risk}`} delta={{ value: "3%", up: false }} />
       </div>
 
       <div className="mt-6 grid grid-cols-12 gap-6">
@@ -33,8 +33,9 @@ export default function WellbeingView({
                 { name: "Confidence", data: WELLBEING.trend.confidence },
                 { name: "Motivation", data: WELLBEING.trend.motivation },
                 { name: "Engagement", data: WELLBEING.trend.engagement },
+                { name: "Academic Stress", data: WELLBEING.trend.academicStress },
               ]}
-              colors={["#465fff", "#f79009", "#12b76a"]}
+              colors={["#465fff", "#f79009", "#12b76a", "#f04438"]}
               height={280}
             />
           </SectionCard>

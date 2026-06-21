@@ -50,6 +50,44 @@ export default function StudentTwinView({
         <MetricCard tone="purple" label="Predicted Readiness" value={`${Math.round(s.mastery * 0.9)}%`} sub="Board exam projection" />
       </div>
 
+      {/* Academic Health Score — composite (per School Intelligence OS) */}
+      {(() => {
+        const components = [
+          { label: "Attendance", value: s.attendance },
+          { label: "Performance", value: s.mastery },
+          { label: "Participation", value: Math.min(99, Math.round(s.attendance * 0.97)) },
+          { label: "Assessments", value: Math.max(40, Math.round((s.mastery + s.homework) / 2) - 4) },
+          { label: "Homework", value: s.homework },
+        ];
+        const score = Math.round(components.reduce((a, c) => a + c.value, 0) / components.length);
+        return (
+          <div className="mb-6">
+            <SectionCard title="Academic Health Score" action={<Pill tone={score >= 75 ? "success" : score >= 60 ? "warning" : "error"}>Live composite</Pill>}>
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+                <div className="flex items-center gap-4">
+                  <Donut value={score} label="Health" tone={score >= 75 ? "success" : score >= 60 ? "warning" : "error"} size={120} />
+                  <div className="max-w-[180px]">
+                    <p className="text-sm font-medium text-gray-800 dark:text-white/90">Single actionable indicator</p>
+                    <p className="text-xs text-gray-400">Combines attendance, performance, participation, assessments and homework.</p>
+                  </div>
+                </div>
+                <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+                  {components.map((c) => (
+                    <div key={c.label}>
+                      <div className="mb-1 flex justify-between text-sm">
+                        <span className="text-gray-600 dark:text-gray-300">{c.label}</span>
+                        <span className="font-medium text-gray-700 dark:text-gray-300">{c.value}%</span>
+                      </div>
+                      <ProgressBar value={c.value} tone={c.value >= 80 ? "success" : c.value >= 60 ? "brand" : "warning"} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </SectionCard>
+          </div>
+        );
+      })()}
+
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-8">
           <SectionCard title="Mastery Over Time" action={<span className="text-xs text-gray-400">Last 6 assessments</span>}>

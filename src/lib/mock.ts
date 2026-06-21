@@ -261,11 +261,13 @@ export const WELLBEING = {
   confidence: 87,
   motivation: 72,
   engagement: 91,
+  academicStress: 28, // lower is better
   risk: "Low" as "Low" | "Medium" | "High",
   trend: {
     confidence: [80, 82, 79, 84, 86, 87],
     motivation: [78, 76, 74, 73, 72, 72],
     engagement: [85, 87, 88, 90, 90, 91],
+    academicStress: [34, 33, 35, 31, 29, 28],
   },
 };
 export const WELLBEING_SIGNALS = [
@@ -353,6 +355,83 @@ export const BRANCHES = [
 ];
 export const REVENUE_TREND = [3.6, 3.9, 4.1, 4.4, 4.7, 4.97];
 export const RETENTION_TREND = [89, 90, 91, 92, 92, 93];
+
+/* ---- Assessment question banks (subject-aware, drives Create Assessment) ---- */
+export type QType = "MCQ" | "Short" | "Problem";
+export type Question = { type: QType; marks: number; q: string; options?: string[] };
+export type AssessmentClass = {
+  id: string;
+  label: string;
+  grade: string;
+  subject: string;
+  chapters: string[];
+  questions: Question[];
+};
+
+export const ASSESSMENT_CLASSES: AssessmentClass[] = [
+  {
+    id: "g6-math",
+    label: "Grade 6 — Mathematics",
+    grade: "6",
+    subject: "Mathematics",
+    chapters: ["Ch. 4 — Fractions & Decimals", "Ch. 5 — Ratio & Proportion", "Ch. 3 — Factors & Multiples"],
+    questions: [
+      { type: "MCQ", marks: 2, q: "What is the decimal equivalent of 3/4?", options: ["0.34", "0.75", "0.43", "0.50"] },
+      { type: "MCQ", marks: 2, q: "Which of the following is equivalent to 0.6?", options: ["6/10", "1/6", "6/100", "3/6"] },
+      { type: "MCQ", marks: 2, q: "Arrange in ascending order: 0.45, 0.4, 0.54, 0.5", options: ["0.4, 0.45, 0.5, 0.54", "0.54, 0.5, 0.45, 0.4", "0.4, 0.5, 0.45, 0.54", "0.45, 0.4, 0.5, 0.54"] },
+      { type: "Short", marks: 2, q: "Convert 7/8 into a decimal. Show your working." },
+      { type: "Short", marks: 2, q: "A bag has 2.5 kg of rice, another 1.75 kg. How much in total?" },
+      { type: "MCQ", marks: 2, q: "Which fraction is greater: 2/3 or 3/5?", options: ["2/3", "3/5", "They are equal", "Cannot tell"] },
+      { type: "Problem", marks: 4, q: "A recipe needs 3/4 cup of sugar. For half the recipe, how much sugar?" },
+      { type: "MCQ", marks: 2, q: "Round 4.678 to two decimal places.", options: ["4.67", "4.68", "4.70", "4.6"] },
+      { type: "Short", marks: 2, q: "Simplify 12/18 to its lowest terms." },
+      { type: "MCQ", marks: 2, q: "What is 0.25 as a fraction?", options: ["1/4", "1/2", "2/5", "1/5"] },
+      { type: "Problem", marks: 4, q: "Share $36 in the ratio 2:1 between two friends. How much each?" },
+      { type: "Short", marks: 2, q: "Add: 3/5 + 1/5. Give your answer in simplest form." },
+    ],
+  },
+  {
+    id: "g7-science",
+    label: "Grade 7 — Science",
+    grade: "7",
+    subject: "Science",
+    chapters: ["Ch. 6 — Photosynthesis", "Ch. 7 — Respiration", "Ch. 5 — Life Processes"],
+    questions: [
+      { type: "MCQ", marks: 2, q: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"] },
+      { type: "MCQ", marks: 2, q: "Where does photosynthesis mainly take place?", options: ["Roots", "Stem", "Leaves", "Flowers"] },
+      { type: "Short", marks: 2, q: "Write the word equation for photosynthesis." },
+      { type: "MCQ", marks: 2, q: "What pigment makes leaves green?", options: ["Carotene", "Chlorophyll", "Melanin", "Xanthophyll"] },
+      { type: "Short", marks: 2, q: "Why are leaves usually broad and flat?" },
+      { type: "Problem", marks: 4, q: "Design an experiment to show that light is needed for photosynthesis." },
+      { type: "MCQ", marks: 2, q: "Which is a product of photosynthesis?", options: ["Carbon dioxide", "Glucose", "Water vapour", "Nitrogen"] },
+      { type: "Short", marks: 2, q: "Name two factors that affect the rate of photosynthesis." },
+      { type: "MCQ", marks: 2, q: "Through which tiny pores do leaves exchange gases?", options: ["Stomata", "Veins", "Cuticle", "Roots"] },
+      { type: "Problem", marks: 4, q: "Explain how a plant uses the glucose it produces." },
+      { type: "Short", marks: 2, q: "What is released as a by-product of photosynthesis?" },
+    ],
+  },
+  {
+    id: "g8-english",
+    label: "Grade 8 — English",
+    grade: "8",
+    subject: "English",
+    chapters: ["Unit 3 — Reading Comprehension", "Unit 4 — Persuasive Writing", "Unit 2 — Poetry"],
+    questions: [
+      { type: "Short", marks: 2, q: "In your own words, state the main idea of the passage." },
+      { type: "MCQ", marks: 2, q: "What does the word 'reluctant' most nearly mean?", options: ["Eager", "Unwilling", "Confident", "Curious"] },
+      { type: "Short", marks: 2, q: "Find one example of figurative language and name the device." },
+      { type: "MCQ", marks: 2, q: "What is the author's main purpose in the text?", options: ["To inform", "To persuade", "To entertain", "To instruct"] },
+      { type: "Short", marks: 2, q: "How does the writer create suspense in paragraph 2?" },
+      { type: "Problem", marks: 4, q: "Write a paragraph persuading your school to add a reading hour." },
+      { type: "MCQ", marks: 2, q: "Which sentence uses a simile?", options: ["The wind howled.", "She is as brave as a lion.", "Time flew by.", "He ran fast."] },
+      { type: "Short", marks: 2, q: "Summarise the passage in one sentence." },
+      { type: "MCQ", marks: 2, q: "What tone does the writer use in the final paragraph?", options: ["Hopeful", "Angry", "Indifferent", "Fearful"] },
+      { type: "Problem", marks: 4, q: "Compare the two characters' reactions and explain the difference." },
+    ],
+  },
+];
+
+export const ASSESSMENT_TYPES = ["Quiz", "Assignment", "Class Test", "Midterm", "Final Exam", "Practical Exam"];
 
 /* ---- AI Teacher Planner ---- */
 export const PLANNER = {

@@ -4,16 +4,35 @@ import { PageHeader, SectionCard, Avatar, Pill } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
 import { STUDENTS } from "@/lib/mock";
 
-const SUBTOPICS = [
-  { name: "Whole Numbers", on: true },
-  { name: "Factors & Multiples", on: true },
-  { name: "Fractions & Decimals", on: true },
-  { name: "Ratio & Proportion", on: false },
-  { name: "Integers", on: false },
-];
+const CHAPTERS: Record<string, { name: string; on: boolean }[]> = {
+  "Chapter 4 — Fractions & Decimals": [
+    { name: "Comparing Fractions", on: true },
+    { name: "Equivalent Fractions", on: true },
+    { name: "Fraction ↔ Decimal", on: true },
+    { name: "Decimal Operations", on: false },
+    { name: "Word Problems", on: false },
+  ],
+  "Chapter 5 — Ratio & Proportion": [
+    { name: "Ratio Basics", on: true },
+    { name: "Equivalent Ratios", on: true },
+    { name: "Unitary Method", on: false },
+    { name: "Direct Variation", on: false },
+    { name: "Inverse Variation", on: false },
+  ],
+  "Chapter 3 — Factors & Multiples": [
+    { name: "Factors", on: true },
+    { name: "Multiples", on: true },
+    { name: "Prime & Composite", on: true },
+    { name: "HCF", on: false },
+    { name: "LCM", on: false },
+  ],
+};
 
 export default function CoveragePage() {
-  const [subs, setSubs] = useState(SUBTOPICS);
+  const chapterKeys = Object.keys(CHAPTERS);
+  const [chapter, setChapter] = useState(chapterKeys[0]);
+  const [subs, setSubs] = useState(CHAPTERS[chapterKeys[0]]);
+  const changeChapter = (c: string) => { setChapter(c); setSubs(CHAPTERS[c]); };
   const toggle = (i: number) => setSubs((p) => p.map((s, idx) => (idx === i ? { ...s, on: !s.on } : s)));
   const students = STUDENTS.slice(0, 6);
 
@@ -21,7 +40,7 @@ export default function CoveragePage() {
     <div>
       <PageHeader
         title="Grade 6 Math — Coverage Update"
-        subtitle="Section B · Current chapter: Fractions & Decimals · Room 204"
+        subtitle={`Section B · Current chapter: ${chapter.replace(/^Chapter \d+ — /, "")} · Room 204`}
         actions={
           <div className="flex items-center gap-2">
             <ActionButton toast="Draft saved" tone="info" className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Save Draft</ActionButton>
@@ -49,9 +68,8 @@ export default function CoveragePage() {
           <SectionCard title="1 · Coverage Capture">
             <div className="space-y-5">
               <Field label="Chapter / Topic taught today">
-                <select className="w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300">
-                  <option>Chapter 4 — Fractions &amp; Decimals</option>
-                  <option>Chapter 5 — Ratio &amp; Proportion</option>
+                <select value={chapter} onChange={(e) => changeChapter(e.target.value)} className="w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300">
+                  {chapterKeys.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </Field>
 
