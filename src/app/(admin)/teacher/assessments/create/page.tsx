@@ -1,10 +1,11 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PageHeader, SectionCard, Pill } from "@/components/school/ui";
-import { ActionButton } from "@/components/school/Toast";
+import { ActionButton, useToast } from "@/components/school/Toast";
+import { useAssessments } from "@/components/school/AssessmentsStore";
 import { DonutChart } from "@/components/school/charts";
-import { ASSESSMENT_CLASSES, ASSESSMENT_TYPES, Question } from "@/lib/mock";
+import { ASSESSMENT_CLASSES, ASSESSMENT_TYPES, Question, Assessment } from "@/lib/mock";
 
 const STEPS = ["Details", "Blueprint", "Review", "Publish"];
 
@@ -30,6 +31,9 @@ function shuffle<T>(arr: T[], seed: number): T[] {
 const typeTone = (t: string) => (t === "MCQ" ? "brand" : t === "Short" ? "purple" : "info");
 
 export default function CreateAssessment() {
+  const router = useRouter();
+  const { add } = useAssessments();
+  const { show } = useToast();
   const [step, setStep] = useState(1);
   const [classIdx, setClassIdx] = useState(0);
   const [type, setType] = useState(ASSESSMENT_TYPES[0]);
@@ -62,6 +66,26 @@ export default function CreateAssessment() {
 
   const changeClass = (i: number) => { setClassIdx(i); setCoverageIdx(0); };
   const clampCount = (n: number) => setCount(Math.max(4, Math.min(cls.questions.length, n)));
+
+  const onCreate = () => {
+    const chapterName = coverage.replace(/^.*?—\s*/, "");
+    const shortSubject = cls.subject === "Mathematics" ? "Math" : cls.subject;
+    const newA: Assessment = {
+      id: `a${Date.now()}`,
+      title: `${chapterName} — ${type}`,
+      cls: `Grade ${cls.grade} ${shortSubject}`,
+      type,
+      status: "scheduled",
+      date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      questions: count,
+      marks: totalMarks,
+      submissions: 0,
+      avg: null,
+    };
+    add(newA);
+    show("Assessment created & scheduled");
+    router.push("/teacher/assessments");
+  };
 
   return (
     <div>
@@ -186,7 +210,7 @@ export default function CreateAssessment() {
         {step < STEPS.length ? (
           <button onClick={() => setStep((s) => Math.min(STEPS.length, s + 1))} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Next: {STEPS[step]} →</button>
         ) : (
-          <Link href="/teacher/assessments" className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Approve &amp; Create</Link>
+          <button onClick={onCreate} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Approve &amp; Create</button>
         )}
       </div>
     </div>

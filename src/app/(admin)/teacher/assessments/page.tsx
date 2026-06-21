@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+"use client";
 import Link from "next/link";
 import { PageHeader, MetricCard, Pill, Tone } from "@/components/school/ui";
-import { ASSESSMENTS } from "@/lib/mock";
-
-export const metadata: Metadata = { title: "Assessments | School Intelligence System" };
+import { useAssessments } from "@/components/school/AssessmentsStore";
 
 const statusTone: Record<string, Tone> = { scheduled: "info", live: "brand", grading: "warning", completed: "success" };
 
 export default function AssessmentsPage() {
+  const { items } = useAssessments();
+  const count = (s: string) => items.filter((a) => a.status === s).length;
+
   return (
     <div>
       <PageHeader
@@ -22,10 +23,10 @@ export default function AssessmentsPage() {
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <MetricCard tone="info" label="Scheduled" value="1" />
-        <MetricCard tone="brand" label="Live now" value="1" />
-        <MetricCard tone="warning" label="Awaiting grading" value="1" />
-        <MetricCard tone="success" label="Completed (term)" value="14" />
+        <MetricCard tone="info" label="Scheduled" value={count("scheduled")} />
+        <MetricCard tone="brand" label="Live now" value={count("live")} />
+        <MetricCard tone="warning" label="Awaiting grading" value={count("grading")} />
+        <MetricCard tone="success" label="Completed (term)" value={12 + count("completed")} />
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
@@ -43,7 +44,7 @@ export default function AssessmentsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-            {ASSESSMENTS.map((a) => (
+            {items.map((a) => (
               <tr key={a.id} className="hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                 <td className="px-5 py-4">
                   <p className="font-medium text-gray-800 dark:text-white/90">{a.title}</p>
