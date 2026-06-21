@@ -1,0 +1,115 @@
+import Link from "next/link";
+import Image from "next/image";
+import { SectionCard, MetricCard, ProgressBar, Pill, Donut } from "@/components/school/ui";
+import { ActionButton } from "@/components/school/Toast";
+import { LineTrend, RadarMastery } from "@/components/school/charts";
+import { Student, MASTERY_TOPICS } from "@/lib/mock";
+
+export default function StudentTwinView({
+  s,
+  backHref,
+  headerActions,
+}: {
+  s: Student;
+  backHref: string;
+  headerActions?: React.ReactNode;
+}) {
+  const radar = [Math.max(40, s.mastery - 20), s.mastery - 10, 85, 78, 70, Math.max(35, s.mastery - 25)];
+
+  return (
+    <div>
+      <Link href={backHref} className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-500 dark:text-gray-400">← Back to students</Link>
+
+      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          {s.avatar && <Image src={s.avatar} alt={s.name} width={64} height={64} className="size-16 rounded-2xl object-cover" />}
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">{s.name}</h1>
+              <Pill tone={s.risk === "high" ? "error" : s.risk === "watch" ? "warning" : "success"}>
+                {s.risk === "high" ? "High risk" : s.risk === "watch" ? "Watch" : "On track"}
+              </Pill>
+            </div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Grade {s.grade} · Section {s.section} · Digital Twin continuously updated</p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          {headerActions ?? (
+            <>
+              <ActionButton toast={`Micro-lesson pathway assigned to ${s.name.split(" ")[0]}`} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Assign Micro-Lessons</ActionButton>
+              <ActionButton toast={`Intervention created for ${s.name.split(" ")[0]}`} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Create Intervention</ActionButton>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <MetricCard tone="brand" label="Overall Mastery" value={`${s.mastery}%`} delta={{ value: "4%", up: true }} />
+        <MetricCard tone="success" label="Attendance" value={`${s.attendance}%`} />
+        <MetricCard tone="warning" label="Homework" value={`${s.homework}%`} />
+        <MetricCard tone="purple" label="Predicted Readiness" value={`${Math.round(s.mastery * 0.9)}%`} sub="Board exam projection" />
+      </div>
+
+      <div className="grid grid-cols-12 gap-6">
+        <div className="col-span-12 xl:col-span-8">
+          <SectionCard title="Mastery Over Time" action={<span className="text-xs text-gray-400">Last 6 assessments</span>}>
+            <LineTrend categories={["Mar", "Apr", "Apr", "May", "May", "Jun"]} series={[{ name: "Mastery", data: s.trend }]} height={240} />
+          </SectionCard>
+
+          <SectionCard title="Topic Mastery" className="mt-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <RadarMastery
+                categories={MASTERY_TOPICS}
+                series={[{ name: s.name.split(" ")[0], data: radar }, { name: "Class avg", data: [70, 68, 80, 75, 72, 60] }]}
+                height={280}
+              />
+              <div className="space-y-3">
+                {MASTERY_TOPICS.map((t, i) => (
+                  <div key={t}>
+                    <div className="mb-1 flex justify-between text-sm">
+                      <span className="text-gray-600 dark:text-gray-300">{t}</span>
+                      <span className="font-medium text-gray-700 dark:text-gray-300">{radar[i]}%</span>
+                    </div>
+                    <ProgressBar value={radar[i]} tone={radar[i] >= 75 ? "success" : radar[i] >= 55 ? "warning" : "error"} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </SectionCard>
+        </div>
+
+        <div className="col-span-12 space-y-6 xl:col-span-4">
+          <SectionCard title="Readiness Score">
+            <div className="flex flex-col items-center">
+              <Donut value={Math.round(s.mastery * 0.9)} label="Readiness" tone={s.mastery >= 75 ? "success" : "warning"} size={150} />
+              <p className="mt-3 text-center text-xs text-gray-400">Combines mastery, coverage and assessment trends</p>
+            </div>
+          </SectionCard>
+
+          <SectionCard title="Weak Topics">
+            {s.weakTopics.length ? (
+              <div className="space-y-2">
+                {s.weakTopics.map((t) => (
+                  <div key={t} className="flex items-center justify-between rounded-lg border border-gray-100 px-3 py-2.5 dark:border-gray-800">
+                    <span className="text-sm text-gray-700 dark:text-gray-300">{t}</span>
+                    <Pill tone="error">Needs support</Pill>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-gray-400">No weak topics flagged — performing at or above target.</p>
+            )}
+          </SectionCard>
+
+          <SectionCard title="Recommended Actions">
+            <ul className="space-y-3 text-sm">
+              {[["📘", "Assign Fractions micro-lesson pathway"], ["✏️", "Targeted practice set — 15 min/day"], ["📞", "Share progress with parent before PTM"]].map(([i, t]) => (
+                <li key={t} className="flex gap-3"><span>{i}</span><span className="text-gray-700 dark:text-gray-300">{t}</span></li>
+              ))}
+            </ul>
+          </SectionCard>
+        </div>
+      </div>
+    </div>
+  );
+}

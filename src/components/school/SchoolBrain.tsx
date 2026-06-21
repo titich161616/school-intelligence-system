@@ -1,0 +1,84 @@
+"use client";
+import { useState } from "react";
+import { SectionCard, Pill } from "@/components/school/ui";
+import { AI_SUGGESTED_QUESTIONS } from "@/lib/mock";
+
+type Msg = { role: "user" | "ai"; text: string };
+
+const ANSWER =
+  "Based on this week's signals: Grade 8 is the most at-risk cohort (readiness 66%, coverage behind by 2 topics). Fractions and Word Problems are the weakest areas school-wide. I'd prioritise reteaching in Grade 8 Math and assigning micro-lesson pathways to the 124 flagged students.";
+
+export default function SchoolBrain() {
+  const [messages, setMessages] = useState<Msg[]>([
+    { role: "ai", text: "Hello! I'm your School Intelligence Brain. Ask me anything about coverage, readiness, risk, wellbeing or teaching quality across the school." },
+  ]);
+  const [input, setInput] = useState("");
+
+  const send = (text: string) => {
+    if (!text.trim()) return;
+    setMessages((m) => [...m, { role: "user", text }, { role: "ai", text: ANSWER }]);
+    setInput("");
+  };
+
+  return (
+    <div>
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-brand-500 text-white">
+          <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M8 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5 3 3 0 0 0 2 4 3 3 0 0 0 5 1V5a3 3 0 0 0-3-1Z" /><path d="M16 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5 3 3 0 0 1-2 4 3 3 0 0 1-5 1" /></svg>
+        </span>
+        <div>
+          <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">AI School Brain</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Natural-language access to your school intelligence.</p>
+        </div>
+        <Pill tone="brand">Beta</Pill>
+      </div>
+
+      <div className="grid grid-cols-12 gap-6">
+        <div className="col-span-12 xl:col-span-8">
+          <div className="flex h-[560px] flex-col rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
+            <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              {messages.map((m, i) => (
+                <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                  <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
+                    m.role === "user" ? "bg-brand-500 text-white" : "border border-gray-100 bg-gray-50 text-gray-700 dark:border-gray-800 dark:bg-white/[0.03] dark:text-gray-300"
+                  }`}>{m.text}</div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-gray-100 p-4 dark:border-gray-800">
+              <div className="flex items-center gap-2">
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && send(input)}
+                  placeholder="Ask about coverage, readiness, risk…"
+                  className="flex-1 rounded-lg border border-gray-200 bg-transparent px-4 py-2.5 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300"
+                />
+                <button onClick={() => send(input)} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-span-12 space-y-6 xl:col-span-4">
+          <SectionCard title="Try asking">
+            <div className="space-y-2">
+              {AI_SUGGESTED_QUESTIONS.map((q) => (
+                <button key={q} onClick={() => send(q)} className="flex w-full items-start gap-2 rounded-xl border border-gray-100 p-3 text-left text-sm text-gray-700 transition hover:border-brand-200 hover:bg-brand-25 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-brand-500/10">
+                  <span className="text-brand-500">›</span> {q}
+                </button>
+              ))}
+            </div>
+          </SectionCard>
+          <SectionCard title="Grounded in">
+            <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+              {["Student digital twins", "Coverage & syllabus tracker", "Assessment & grading data", "Wellbeing & readiness engines"].map((x) => (
+                <li key={x} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand-500" /> {x}</li>
+              ))}
+            </ul>
+          </SectionCard>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,371 @@
+/* ============================================================ *
+ *  School Intelligence System — shared mock data
+ *  (static demo data driving every portal screen)
+ * ============================================================ */
+
+export type Student = {
+  id: string;
+  name: string;
+  avatar?: string;
+  grade: string;
+  section: string;
+  mastery: number;
+  attendance: number;
+  homework: number;
+  risk: "low" | "watch" | "high";
+  weakTopics: string[];
+  trend: number[];
+};
+
+export const STUDENTS: Student[] = [
+  { id: "ayesha-khan", name: "Ayesha Khan", avatar: "/images/user/user-04.jpg", grade: "6", section: "B", mastery: 78, attendance: 94, homework: 88, risk: "watch", weakTopics: ["Fractions", "Decimals", "Reading Comp."], trend: [62, 65, 68, 70, 74, 78] },
+  { id: "rohan-mehta", name: "Rohan Mehta", avatar: "/images/user/user-05.jpg", grade: "6", section: "B", mastery: 91, attendance: 97, homework: 95, risk: "low", weakTopics: ["Word Problems"], trend: [80, 83, 86, 88, 90, 91] },
+  { id: "fatima-noor", name: "Fatima Noor", avatar: "/images/user/user-06.jpg", grade: "6", section: "B", mastery: 54, attendance: 82, homework: 61, risk: "high", weakTopics: ["Fractions", "Decimals", "Word Problems"], trend: [58, 55, 53, 52, 53, 54] },
+  { id: "yusuf-ali", name: "Yusuf Ali", avatar: "/images/user/user-07.jpg", grade: "6", section: "B", mastery: 72, attendance: 90, homework: 78, risk: "watch", weakTopics: ["Decimals"], trend: [66, 68, 69, 70, 71, 72] },
+  { id: "maryam-iqbal", name: "Maryam Iqbal", avatar: "/images/user/user-08.jpg", grade: "6", section: "B", mastery: 85, attendance: 96, homework: 90, risk: "low", weakTopics: [], trend: [78, 80, 82, 83, 84, 85] },
+  { id: "zara-ahmed", name: "Zara Ahmed", avatar: "/images/user/user-01.jpg", grade: "6", section: "B", mastery: 47, attendance: 76, homework: 52, risk: "high", weakTopics: ["Fractions", "Reading Comp.", "Word Problems"], trend: [55, 52, 50, 48, 47, 47] },
+  { id: "bilal-rehman", name: "Bilal Rehman", avatar: "/images/user/user-02.jpg", grade: "6", section: "B", mastery: 68, attendance: 88, homework: 73, risk: "watch", weakTopics: ["Word Problems"], trend: [60, 62, 64, 66, 67, 68] },
+  { id: "aisha-khan", name: "Aisha Khan", avatar: "/images/user/user-03.jpg", grade: "6", section: "B", mastery: 93, attendance: 98, homework: 96, risk: "low", weakTopics: [], trend: [85, 87, 89, 91, 92, 93] },
+  { id: "hira-ahmad", name: "Hira Ahmad", avatar: "/images/user/user-06.jpg", grade: "6", section: "B", mastery: 60, attendance: 70, homework: 55, risk: "high", weakTopics: ["Decimals", "Fractions"], trend: [64, 62, 61, 60, 60, 60] },
+  { id: "erik-tanner", name: "Erik Tanner", avatar: "/images/user/user-07.jpg", grade: "6", section: "B", mastery: 80, attendance: 93, homework: 84, risk: "low", weakTopics: ["Reading Comp."], trend: [70, 73, 75, 77, 79, 80] },
+];
+
+export type ClassInfo = {
+  id: string;
+  subject: string;
+  grade: string;
+  section: string;
+  room: string;
+  students: number;
+  chapter: string;
+  coverage: number;
+  avgQuiz: number;
+  homework: number;
+  attendance: number;
+  color: "brand" | "success" | "warning" | "purple";
+};
+
+export const CLASSES: ClassInfo[] = [
+  { id: "grade-6-math", subject: "Mathematics", grade: "6", section: "B", room: "204", students: 32, chapter: "Fractions & Decimals", coverage: 68, avgQuiz: 74, homework: 81, attendance: 92, color: "brand" },
+  { id: "grade-7-science", subject: "Science", grade: "7", section: "A", room: "118", students: 29, chapter: "Life Processes in Plants", coverage: 74, avgQuiz: 76, homework: 79, attendance: 90, color: "success" },
+  { id: "grade-8-english", subject: "English", grade: "8", section: "C", room: "103", students: 27, chapter: "The Thresher Within", coverage: 61, avgQuiz: 71, homework: 76, attendance: 88, color: "purple" },
+];
+
+export const SYLLABUS = [
+  { topic: "Whole Numbers", status: "done", score: 88 },
+  { topic: "Factors & Multiples", status: "done", score: 82 },
+  { topic: "Fractions & Decimals", status: "progress", score: 68 },
+  { topic: "Ratio & Proportion", status: "todo", score: 0 },
+  { topic: "Integers", status: "todo", score: 0 },
+];
+
+export type WeakTopic = { topic: string; severity: "high" | "medium"; affected: number; avg: number };
+export const WEAK_TOPICS: WeakTopic[] = [
+  { topic: "Fractions", severity: "high", affected: 9, avg: 48 },
+  { topic: "Decimals", severity: "medium", affected: 6, avg: 60 },
+  { topic: "Word Problems", severity: "medium", affected: 5, avg: 65 },
+];
+
+export type Assessment = {
+  id: string;
+  title: string;
+  cls: string;
+  type: string;
+  status: "scheduled" | "live" | "grading" | "completed";
+  date: string;
+  questions: number;
+  marks: number;
+  submissions: number;
+  avg: number | null;
+};
+
+export const ASSESSMENTS: Assessment[] = [
+  { id: "a1", title: "Fractions & Decimals — Chapter Quiz", cls: "Grade 6 Math", type: "Chapter Quiz", status: "grading", date: "May 14, 2026", questions: 10, marks: 20, submissions: 24, avg: null },
+  { id: "a2", title: "Photosynthesis — Concept Check", cls: "Grade 7 Science", type: "Weekly Quiz", status: "completed", date: "May 12, 2026", questions: 8, marks: 16, submissions: 28, avg: 76 },
+  { id: "a3", title: "Ratio & Proportion — Practice Set", cls: "Grade 6 Math", type: "Practice", status: "scheduled", date: "May 20, 2026", questions: 12, marks: 24, submissions: 0, avg: null },
+  { id: "a4", title: "Reading Comprehension — Unit 3", cls: "Grade 8 English", type: "Chapter Quiz", status: "live", date: "May 16, 2026", questions: 9, marks: 18, submissions: 11, avg: null },
+  { id: "a5", title: "Whole Numbers — Diagnostic", cls: "Grade 6 Math", type: "Diagnostic", status: "completed", date: "May 6, 2026", questions: 15, marks: 30, submissions: 31, avg: 71 },
+];
+
+export type GradeRow = {
+  student: string;
+  avatar?: string;
+  score: number;
+  confidence: "high" | "medium" | "low";
+  flagged: number;
+  status: "ready" | "review" | "approved";
+};
+
+export const GRADE_ROWS: GradeRow[] = [
+  { student: "Ahmad Khan", avatar: "/images/user/user-02.jpg", score: 88, confidence: "high", flagged: 0, status: "ready" },
+  { student: "Amelia Khan", avatar: "/images/user/user-03.jpg", score: 72, confidence: "medium", flagged: 2, status: "review" },
+  { student: "Fatima Noor", avatar: "/images/user/user-06.jpg", score: 65, confidence: "low", flagged: 3, status: "review" },
+  { student: "Zara Ahmed", avatar: "/images/user/user-01.jpg", score: 91, confidence: "high", flagged: 1, status: "approved" },
+  { student: "Yusuf Ali", avatar: "/images/user/user-07.jpg", score: 78, confidence: "high", flagged: 0, status: "ready" },
+  { student: "Maryam Iqbal", avatar: "/images/user/user-08.jpg", score: 58, confidence: "low", flagged: 4, status: "review" },
+  { student: "Aisha Khan", avatar: "/images/user/user-03.jpg", score: 93, confidence: "high", flagged: 0, status: "approved" },
+];
+
+export const MASTERY_TOPICS = ["Fractions", "Decimals", "Whole No.", "Factors", "Geometry", "Word Prob."];
+
+export const HEATMAP_ROWS = [
+  { label: "Fractions", cells: [{ v: 48 }, { v: 55 }, { v: 60 }, { v: 42 }, { v: 70 }, { v: 38 }] },
+  { label: "Decimals", cells: [{ v: 60 }, { v: 66 }, { v: 72 }, { v: 58 }, { v: 80 }, { v: 50 }] },
+  { label: "Geometry", cells: [{ v: 82 }, { v: 78 }, { v: 85 }, { v: 74 }, { v: 90 }, { v: 68 }] },
+  { label: "Word Prob.", cells: [{ v: 65 }, { v: 62 }, { v: 70 }, { v: 55 }, { v: 75 }, { v: 48 }] },
+];
+
+export const PENDING_TASKS = [
+  { title: "Update coverage for Grade 6 Math", tag: "Curriculum", tone: "brand", due: "Due today" },
+  { title: "Review 4 flagged quiz results", tag: "Assessment", tone: "warning", due: "Due tomorrow" },
+  { title: "Prepare PTM brief for Section B", tag: "Communication", tone: "purple", due: "Due in 2 days" },
+  { title: "Create revision worksheet — Fractions", tag: "Instruction", tone: "success", due: "Due in 3 days" },
+] as const;
+
+export const INTERVENTIONS = [
+  { student: "Fatima Noor", risk: "high", reason: "Fractions < 50%, attendance dropping", action: "Assign micro-lessons + parent call", owner: "Ms. Ayesha", status: "Open" },
+  { student: "Zara Ahmed", risk: "high", reason: "3 weak topics, homework 52%", action: "Small-group remediation", owner: "Ms. Ayesha", status: "In progress" },
+  { student: "Hira Ahmad", risk: "high", reason: "Attendance 70%, decimals slipping", action: "Counselor + revised study plan", owner: "Mr. Idris", status: "Open" },
+  { student: "Yusuf Ali", risk: "watch", reason: "Decimals plateauing", action: "Targeted practice set", owner: "Ms. Ayesha", status: "In progress" },
+  { student: "Bilal Rehman", risk: "watch", reason: "Word problems below target", action: "Worked-examples pathway", owner: "Ms. Ayesha", status: "Open" },
+];
+
+export const GRADE_PERF = [
+  { grade: "Grade 6", coverage: 72, mastery: 74, readiness: 68 },
+  { grade: "Grade 7", coverage: 78, mastery: 76, readiness: 73 },
+  { grade: "Grade 8", coverage: 64, mastery: 71, readiness: 66 },
+  { grade: "Grade 9", coverage: 81, mastery: 79, readiness: 77 },
+  { grade: "Grade 10", coverage: 75, mastery: 73, readiness: 70 },
+];
+
+/* ---- Messaging (coherent across roles) --------------------------- */
+export type ChatMsg = { from: "me" | "them"; text: string; time: string };
+export type Conversation = {
+  id: string;
+  name: string;
+  role: string;
+  avatar?: string;
+  online?: boolean;
+  unread?: number;
+  preview: string;
+  messages: ChatMsg[];
+};
+
+const T = (from: ChatMsg["from"], text: string, time: string): ChatMsg => ({ from, text, time });
+
+// Teacher's inbox — parents + the coordinator
+const TEACHER_CONVOS: Conversation[] = [
+  {
+    id: "khan", name: "Mr. Khan", role: "Parent of Ayesha Khan", avatar: "/images/user/user-03.jpg", online: true, unread: 2,
+    preview: "Will do. Thanks Ms. Ayesha 🙏",
+    messages: [
+      T("me", "Hello! Quick update — Ayesha did really well in today's group activity on fractions.", "9:15 AM"),
+      T("them", "That's wonderful to hear, thank you! We've been practising at home.", "9:22 AM"),
+      T("me", "It shows! I'd suggest 15 minutes of decimal practice this week. I've shared a worksheet in Home Support.", "9:25 AM"),
+      T("them", "Will do. Thanks Ms. Ayesha 🙏", "9:30 AM"),
+    ],
+  },
+  {
+    id: "idris", name: "Mr. Idris", role: "Academic Coordinator", avatar: "/images/user/user-02.jpg", unread: 1,
+    preview: "Please submit the Grade 6 coverage update by Friday.",
+    messages: [
+      T("them", "Hi Ayesha — Grade 6 Math coverage looks slightly behind this week. Everything okay?", "Mon 8:40 AM"),
+      T("me", "Yes, we spent extra time on fractions as several students were struggling. Catching up this week.", "Mon 9:02 AM"),
+      T("them", "Good call. Please submit the Grade 6 coverage update by Friday.", "Mon 9:05 AM"),
+    ],
+  },
+  {
+    id: "noor", name: "Mrs. Noor", role: "Parent of Fatima Noor", avatar: "/images/user/user-06.jpg",
+    preview: "Thank you for flagging this early.",
+    messages: [
+      T("me", "I wanted to reach out — Fatima is finding fractions challenging. I've started a support pathway for her.", "Yesterday"),
+      T("them", "Thank you for flagging this early. What can we do at home?", "Yesterday"),
+    ],
+  },
+];
+
+// Coordinator/Admin inbox — teachers + escalations
+const ADMIN_CONVOS: Conversation[] = [
+  {
+    id: "ayesha", name: "Ms. Ayesha", role: "Mathematics Teacher", avatar: "/images/user/user-01.jpg", online: true, unread: 1,
+    preview: "Catching up on Grade 6 coverage this week.",
+    messages: [
+      T("me", "Hi Ayesha — Grade 6 Math coverage looks slightly behind this week. Everything okay?", "Mon 8:40 AM"),
+      T("them", "Yes, we spent extra time on fractions. Catching up on Grade 6 coverage this week.", "Mon 9:02 AM"),
+    ],
+  },
+  {
+    id: "lena", name: "Ms. Lena", role: "English Teacher", avatar: "/images/user/user-08.jpg", unread: 2,
+    preview: "Could we discuss the Grade 8 pacing plan?",
+    messages: [
+      T("them", "Could we discuss the Grade 8 pacing plan? I'd like some support on coverage.", "Tue 11:10 AM"),
+      T("them", "I'm free after 2pm today.", "Tue 11:11 AM"),
+    ],
+  },
+  {
+    id: "omar", name: "Mr. Omar", role: "Social Studies Teacher", avatar: "/images/user/user-07.jpg",
+    preview: "Readiness numbers look strong this term 👍",
+    messages: [T("them", "Readiness numbers look strong this term 👍", "Mon")],
+  },
+];
+
+// Parent inbox — child's teachers
+const PARENT_CONVOS: Conversation[] = [
+  {
+    id: "ayesha", name: "Ms. Ayesha", role: "Mathematics Teacher", avatar: "/images/user/user-01.jpg", online: true, unread: 1,
+    preview: "I've shared a worksheet in Home Support.",
+    messages: [
+      T("them", "Hello! Quick update — Ayesha did really well in today's group activity on fractions.", "9:15 AM"),
+      T("me", "That's wonderful to hear, thank you! We've been practising at home.", "9:22 AM"),
+      T("them", "It shows! I'd suggest 15 minutes of decimal practice this week. I've shared a worksheet in Home Support.", "9:25 AM"),
+      T("me", "Will do. Thanks Ms. Ayesha 🙏", "9:30 AM"),
+    ],
+  },
+  {
+    id: "lena", name: "Ms. Lena", role: "English Teacher", avatar: "/images/user/user-08.jpg",
+    preview: "Reading comprehension is improving steadily.",
+    messages: [T("them", "Reading comprehension is improving steadily. Keep encouraging daily reading at home.", "Yesterday")],
+  },
+];
+
+// Student inbox — teachers
+const STUDENT_CONVOS: Conversation[] = [
+  {
+    id: "ayesha", name: "Ms. Ayesha", role: "Mathematics Teacher", avatar: "/images/user/user-01.jpg", online: true, unread: 1,
+    preview: "Great work on today's practice set!",
+    messages: [
+      T("them", "Great work on today's practice set! Try the decimals micro-lesson next.", "10:05 AM"),
+      T("me", "Thank you! I'll start it tonight.", "10:12 AM"),
+    ],
+  },
+];
+
+export const CONVERSATIONS: Record<string, Conversation[]> = {
+  teacher: TEACHER_CONVOS,
+  admin: ADMIN_CONVOS,
+  parent: PARENT_CONVOS,
+  student: STUDENT_CONVOS,
+};
+
+export const AI_SUGGESTED_QUESTIONS = [
+  "Which classes are at risk of falling behind syllabus?",
+  "Which students need intervention this week?",
+  "What is driving the drop in Grade 8 readiness?",
+  "Which teachers need coverage support?",
+];
+
+/* ===== School Intelligence OS — expanded modules ===== */
+
+/* ---- Academic Wellbeing Intelligence ---- */
+export const WELLBEING = {
+  confidence: 87,
+  motivation: 72,
+  engagement: 91,
+  risk: "Low" as "Low" | "Medium" | "High",
+  trend: {
+    confidence: [80, 82, 79, 84, 86, 87],
+    motivation: [78, 76, 74, 73, 72, 72],
+    engagement: [85, 87, 88, 90, 90, 91],
+  },
+};
+export const WELLBEING_SIGNALS = [
+  { label: "Burnout", status: "clear", note: "No sustained overload detected" },
+  { label: "Disengagement", status: "watch", note: "Motivation trending down 6%" },
+  { label: "Performance Decline", status: "clear", note: "Mastery stable/improving" },
+  { label: "Attendance Concerns", status: "clear", note: "Attendance 94%" },
+] as const;
+
+export const OBSERVATION_FLAGS = [
+  { label: "Confidence Issues", desc: "Hesitant to attempt problems independently" },
+  { label: "Learning Challenges", desc: "Struggling to keep pace on new concepts" },
+  { label: "Attention Concerns", desc: "Frequently distracted during class" },
+  { label: "Social Adjustment", desc: "Difficulty working in groups" },
+];
+
+export const WELLBEING_BY_GRADE = [
+  { grade: "Grade 6", confidence: 82, motivation: 78, engagement: 85, atRisk: 8 },
+  { grade: "Grade 7", confidence: 79, motivation: 74, engagement: 83, atRisk: 11 },
+  { grade: "Grade 8", confidence: 71, motivation: 68, engagement: 76, atRisk: 17 },
+  { grade: "Grade 9", confidence: 80, motivation: 77, engagement: 82, atRisk: 9 },
+  { grade: "Grade 10", confidence: 76, motivation: 73, engagement: 79, atRisk: 12 },
+];
+
+/* ---- Admission Intelligence ---- */
+export type Applicant = {
+  id: string; name: string; grade: string; test: number; interview: string;
+  suitability: number; readiness: number; risk: "low" | "medium" | "high";
+  stage: "Application" | "Admission Test" | "Interview" | "Eligibility" | "Enrolled";
+};
+export const APPLICANTS: Applicant[] = [
+  { id: "ap1", name: "Sara Malik", grade: "6", test: 88, interview: "Strong", suitability: 91, readiness: 86, risk: "low", stage: "Eligibility" },
+  { id: "ap2", name: "Daniyal Raza", grade: "6", test: 72, interview: "Average", suitability: 74, readiness: 70, risk: "medium", stage: "Interview" },
+  { id: "ap3", name: "Hina Sheikh", grade: "7", test: 64, interview: "Pending", suitability: 61, readiness: 58, risk: "high", stage: "Admission Test" },
+  { id: "ap4", name: "Omar Farooq", grade: "6", test: 95, interview: "Strong", suitability: 96, readiness: 92, risk: "low", stage: "Enrolled" },
+  { id: "ap5", name: "Aliya Tariq", grade: "8", test: 79, interview: "Good", suitability: 80, readiness: 76, risk: "low", stage: "Eligibility" },
+  { id: "ap6", name: "Bilal Aslam", grade: "7", test: 58, interview: "Pending", suitability: 55, readiness: 52, risk: "high", stage: "Application" },
+];
+export const ADMISSION_PIPELINE = [
+  { stage: "Applications", count: 248 },
+  { stage: "Admission Test", count: 186 },
+  { stage: "Interview", count: 132 },
+  { stage: "Eligibility", count: 98 },
+  { stage: "Enrolled", count: 74 },
+];
+
+/* ---- Teacher performance (coaching) ---- */
+export const TEACHER_PERF_METRICS = {
+  growth: 82, curriculum: 88, assessmentQuality: 79, engagement: 84, parentFeedback: 90,
+  quality: 84,
+  trend: [74, 76, 78, 80, 82, 84],
+};
+
+/* ---- Career Intelligence ---- */
+export const CAREER_MATCHES = [
+  { career: "Data Science & Analytics", fit: 88, why: "Strong logical reasoning and maths mastery" },
+  { career: "Engineering", fit: 81, why: "Problem-solving and applied science strength" },
+  { career: "Medicine & Life Sciences", fit: 73, why: "Good biology; improve chemistry consistency" },
+  { career: "Architecture & Design", fit: 66, why: "Spatial reasoning; develop technical drawing" },
+];
+export const SKILL_GAPS = [
+  { skill: "Advanced Mathematics", level: 78 },
+  { skill: "Scientific Writing", level: 62 },
+  { skill: "Public Speaking", level: 55 },
+  { skill: "Data Literacy", level: 70 },
+];
+export const SCHOLARSHIPS = [
+  { name: "STEM Excellence Scholarship", match: 92, amount: "Full tuition" },
+  { name: "Future Innovators Grant", match: 84, amount: "50% tuition" },
+  { name: "Regional Merit Award", match: 77, amount: "$2,500/yr" },
+];
+export const CAREER_ROADMAP = [
+  { phase: "Grade 8–9", focus: "Build maths & science foundations; join STEM club" },
+  { phase: "Grade 10", focus: "Take applied data projects; strengthen scientific writing" },
+  { phase: "Grade 11–12", focus: "AP/A-level maths & CS; internships & competitions" },
+  { phase: "University", focus: "Data Science / Engineering degree; scholarship applications" },
+];
+
+/* ---- School Owner — branches & finance ---- */
+export const BRANCHES = [
+  { name: "Main Campus", students: 1240, performance: 78, retention: 94, satisfaction: 88, revenue: 1.82 },
+  { name: "North Branch", students: 860, performance: 74, retention: 91, satisfaction: 85, revenue: 1.24 },
+  { name: "Lakeside Branch", students: 540, performance: 81, retention: 96, satisfaction: 90, revenue: 0.86 },
+  { name: "City Center", students: 720, performance: 69, retention: 88, satisfaction: 80, revenue: 1.05 },
+];
+export const REVENUE_TREND = [3.6, 3.9, 4.1, 4.4, 4.7, 4.97];
+export const RETENTION_TREND = [89, 90, 91, 92, 92, 93];
+
+/* ---- AI Teacher Planner ---- */
+export const PLANNER = {
+  annual: [
+    { term: "Term 1", topics: "Numbers, Fractions, Decimals, Geometry basics", status: "done" },
+    { term: "Term 2", topics: "Ratio, Algebra intro, Data handling", status: "progress" },
+    { term: "Term 3", topics: "Mensuration, Probability, Revision", status: "todo" },
+  ],
+  weekly: [
+    { day: "Mon", topic: "Comparing fractions", outcome: "Order fractions with unlike denominators", hw: "Worksheet 4.2" },
+    { day: "Tue", topic: "Equivalent fractions", outcome: "Generate equivalent fractions", hw: "Practice set A" },
+    { day: "Wed", topic: "Fraction ↔ decimal", outcome: "Convert between forms", hw: "Worksheet 4.3" },
+    { day: "Thu", topic: "Decimal operations", outcome: "Add & subtract decimals", hw: "Page 24" },
+    { day: "Fri", topic: "Quiz + review", outcome: "Assess chapter mastery", hw: "Revision sheet" },
+  ],
+};
