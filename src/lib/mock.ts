@@ -94,16 +94,55 @@ export type GradeRow = {
   confidence: "high" | "medium" | "low";
   flagged: number;
   status: "ready" | "review" | "approved";
+  question: string;
+  response: string;
+  suggestion: number;
+  reason: string;
 };
 
 export const GRADE_ROWS: GradeRow[] = [
-  { student: "Ahmad Khan", avatar: "/images/user/user-02.jpg", score: 88, confidence: "high", flagged: 0, status: "ready" },
-  { student: "Amelia Khan", avatar: "/images/user/user-03.jpg", score: 72, confidence: "medium", flagged: 2, status: "review" },
-  { student: "Fatima Noor", avatar: "/images/user/user-06.jpg", score: 65, confidence: "low", flagged: 3, status: "review" },
-  { student: "Zara Ahmed", avatar: "/images/user/user-01.jpg", score: 91, confidence: "high", flagged: 1, status: "approved" },
-  { student: "Yusuf Ali", avatar: "/images/user/user-07.jpg", score: 78, confidence: "high", flagged: 0, status: "ready" },
-  { student: "Maryam Iqbal", avatar: "/images/user/user-08.jpg", score: 58, confidence: "low", flagged: 4, status: "review" },
-  { student: "Aisha Khan", avatar: "/images/user/user-03.jpg", score: 93, confidence: "high", flagged: 0, status: "approved" },
+  {
+    student: "Ahmad Khan", avatar: "/images/user/user-02.jpg", score: 88, confidence: "high", flagged: 0, status: "ready",
+    question: "Q4 · Explain photosynthesis",
+    response: "Photosynthesis is how green plants make their own food using sunlight, carbon dioxide and water. Chlorophyll in the leaves captures light energy, which converts CO₂ and water into glucose, releasing oxygen as a by-product.",
+    suggestion: 88, reason: "Complete answer — chlorophyll, reactants and products all correct.",
+  },
+  {
+    student: "Amelia Khan", avatar: "/images/user/user-03.jpg", score: 72, confidence: "medium", flagged: 2, status: "review",
+    question: "Q4 · Explain photosynthesis",
+    response: "Plants use sunlight and water to make food in their leaves. They take in carbon dioxide and give out oxygen.",
+    suggestion: 72, reason: "Correct overall but missing chlorophyll and the role of glucose.",
+  },
+  {
+    student: "Fatima Noor", avatar: "/images/user/user-06.jpg", score: 65, confidence: "low", flagged: 3, status: "review",
+    question: "Q4 · Explain photosynthesis",
+    response: "Plants need sunlight to make food in a process called photosynthesis. They take in carbon dioxide through tiny pores on the leaves and water from the roots. The sunlight gives energy to turn these into food. Oxygen is released.",
+    suggestion: 65, reason: "Partial understanding — vague on 'food' (glucose) and omits chlorophyll.",
+  },
+  {
+    student: "Zara Ahmed", avatar: "/images/user/user-01.jpg", score: 91, confidence: "high", flagged: 1, status: "approved",
+    question: "Q4 · Explain photosynthesis",
+    response: "Photosynthesis occurs in the chloroplasts. Light energy splits water and, with CO₂, forms glucose and oxygen. The glucose stores chemical energy for the plant.",
+    suggestion: 91, reason: "Strong answer; minor flag on spelling of 'chloroplasts'.",
+  },
+  {
+    student: "Yusuf Ali", avatar: "/images/user/user-07.jpg", score: 78, confidence: "high", flagged: 0, status: "ready",
+    question: "Q4 · Explain photosynthesis",
+    response: "Green plants use chlorophyll to absorb sunlight and turn carbon dioxide and water into glucose, releasing oxygen.",
+    suggestion: 78, reason: "Accurate and concise; auto-scored with high confidence.",
+  },
+  {
+    student: "Maryam Iqbal", avatar: "/images/user/user-08.jpg", score: 58, confidence: "low", flagged: 4, status: "review",
+    question: "Q4 · Explain photosynthesis",
+    response: "Plants eat sunlight to grow. They drink water and that makes them green.",
+    suggestion: 52, reason: "Major gaps — no mention of CO₂, glucose, oxygen or chlorophyll.",
+  },
+  {
+    student: "Aisha Khan", avatar: "/images/user/user-03.jpg", score: 93, confidence: "high", flagged: 0, status: "approved",
+    question: "Q4 · Explain photosynthesis",
+    response: "In photosynthesis, chlorophyll captures light to convert carbon dioxide and water into glucose and oxygen inside the chloroplasts of leaf cells.",
+    suggestion: 93, reason: "Comprehensive and precise; auto-scored with high confidence.",
+  },
 ];
 
 export const MASTERY_TOPICS = ["Fractions", "Decimals", "Whole No.", "Factors", "Geometry", "Word Prob."];

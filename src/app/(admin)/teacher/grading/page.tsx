@@ -74,23 +74,32 @@ export default function GradingPage() {
                 <Avatar name={row.student} src={row.avatar} size={36} />
                 <div>
                   <p className="text-sm font-medium text-gray-800 dark:text-white/90">{row.student}</p>
-                  <p className="text-xs text-gray-400">Q4 · Photosynthesis</p>
+                  <p className="text-xs text-gray-400">{row.question} · {row.flagged} flagged</p>
                 </div>
               </div>
 
               <div>
                 <p className="mb-1 text-xs font-medium uppercase text-gray-400">Student Response</p>
                 <div className="rounded-xl bg-gray-50 p-3 text-sm text-gray-700 dark:bg-white/[0.03] dark:text-gray-300">
-                  Plants need sunlight to make food in a process called photosynthesis. They take in carbon dioxide through tiny pores on the leaves and water from the roots. The sunlight gives energy to turn these into glucose. Oxygen is released as a waste product.
+                  {row.response}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-warning-200 bg-warning-50 p-3 dark:border-warning-500/20 dark:bg-warning-500/10">
-                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">System Score Suggestion</p>
-                <p className="mt-1 text-2xl font-bold text-warning-600 dark:text-orange-400">65%</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Confidence: <span className="font-medium">Low</span></p>
-                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Flagged reason: partial understanding of process — missing chlorophyll mention.</p>
-              </div>
+              {row.flagged > 0 ? (
+                <div className="rounded-xl border border-warning-200 bg-warning-50 p-3 dark:border-warning-500/20 dark:bg-warning-500/10">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">System Score Suggestion</p>
+                  <p className="mt-1 text-2xl font-bold text-warning-600 dark:text-orange-400">{row.suggestion}%</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Confidence: <span className="font-medium capitalize">{row.confidence}</span></p>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Flagged reason: {row.reason}</p>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-success-200 bg-success-50 p-3 dark:border-success-500/20 dark:bg-success-500/10">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Auto-Scored</p>
+                  <p className="mt-1 text-2xl font-bold text-success-600 dark:text-success-500">{row.suggestion}%</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Confidence: <span className="font-medium capitalize">{row.confidence}</span> · no review needed</p>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{row.reason}</p>
+                </div>
+              )}
 
               <div>
                 <p className="mb-2 text-xs font-medium uppercase text-gray-400">Quick Actions</p>
@@ -103,7 +112,7 @@ export default function GradingPage() {
 
               <div className="flex items-center justify-between border-t border-gray-100 pt-3 text-xs text-gray-400 dark:border-gray-800">
                 <button onClick={() => setSelected((s) => Math.max(0, s - 1))} className="hover:text-gray-600 dark:hover:text-gray-300">← Previous</button>
-                <span>{selected + 1} of {GRADE_ROWS.length} flagged</span>
+                <span>{selected + 1} of {GRADE_ROWS.length} students</span>
                 <button onClick={() => setSelected((s) => Math.min(GRADE_ROWS.length - 1, s + 1))} className="text-brand-500 hover:text-brand-600">Next →</button>
               </div>
             </div>
