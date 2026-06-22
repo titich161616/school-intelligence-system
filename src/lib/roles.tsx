@@ -202,6 +202,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         items: [
           { name: "AI Tutor", path: "/student/tutor", icon: Icons.tutor },
           { name: "Diagnostic", path: "/student/diagnostic", icon: Icons.target },
+          { name: "Mock Exam", path: "/student/exam", icon: Icons.assessment },
           { name: "My Wellbeing", path: "/student/wellbeing", icon: Icons.wellbeing },
           { name: "Career", path: "/student/career", icon: Icons.career },
           { name: "Messages", path: "/student/messages", icon: Icons.messages },

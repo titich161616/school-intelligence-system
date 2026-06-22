@@ -22,7 +22,7 @@ PLAN_STUDENTS.forEach((s) => {
   }));
 });
 
-const lessonSlug = "fractions-foundations"; // representative detail link
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export default function MicroLessonPlanPage() {
   const [studentId, setStudentId] = useState(PLAN_STUDENTS[0].id);
@@ -106,7 +106,7 @@ export default function MicroLessonPlanPage() {
 
         {/* Selected lesson preview */}
         <div className="col-span-12 xl:col-span-5">
-          <SectionCard title="Selected Lesson Preview" action={<Link href={`/student/lessons/${lessonSlug}`} className="text-xs font-medium text-brand-500">Open full lesson →</Link>}>
+          <SectionCard title="Selected Lesson Preview" action={<Link href={`/admin/lessons/${slugify(previewLesson.title)}`} className="text-xs font-medium text-brand-500">Open full lesson →</Link>}>
             <div className="rounded-2xl border border-gray-100 p-4 dark:border-gray-800">
               <Pill tone="brand">{previewLesson.topic}</Pill>
               <h3 className="mt-2 text-base font-semibold text-gray-800 dark:text-white/90">{previewLesson.title}</h3>
