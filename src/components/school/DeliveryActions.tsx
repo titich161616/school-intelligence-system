@@ -1,15 +1,30 @@
 "use client";
 import { useState } from "react";
 import { Modal } from "@/components/ui/modal";
-import { Avatar, Pill } from "@/components/school/ui";
+import { Avatar, Pill, Tone } from "@/components/school/ui";
 import { useToast } from "@/components/school/Toast";
 import { STUDENTS } from "@/lib/mock";
+
+type Quality = "Good" | "Faint" | "Skewed";
+const qualityTone: Record<Quality, Tone> = { Good: "success", Faint: "warning", Skewed: "warning" };
 
 export default function DeliveryActions({ marks = 20 }: { marks?: number }) {
   const { show } = useToast();
   const [upload, setUpload] = useState(false);
   const [manual, setManual] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
   const students = STUDENTS.slice(0, 6);
+
+  // simulated scan-review rows
+  const sheets = students.map((s, i) => ({
+    student: s.name, avatar: s.avatar,
+    pages: i === 4 ? 1 : 2,
+    matched: i !== 3,
+    quality: (i === 2 ? "Faint" : i === 4 ? "Skewed" : "Good") as Quality,
+    confidence: i === 2 ? 71 : i === 4 ? 64 : 95,
+  }));
+  const matched = sheets.filter((s) => s.matched).length;
+  const lowConf = sheets.filter((s) => s.confidence < 80).length;
 
   return (
     <>
@@ -32,7 +47,41 @@ export default function DeliveryActions({ marks = 20 }: { marks?: number }) {
         </div>
         <div className="mt-5 flex justify-end gap-2">
           <button onClick={() => setUpload(false)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
-          <button onClick={() => { show("Processing sheets with AI…"); setUpload(false); }} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Process with AI</button>
+          <button onClick={() => { setUpload(false); setReviewing(true); }} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Process with AI</button>
+        </div>
+      </Modal>
+
+      {/* Scan review */}
+      <Modal isOpen={reviewing} onClose={() => setReviewing(false)} className="m-4 max-w-2xl p-6">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Scan Review</h3>
+        <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">Confirm student matching and scan quality before AI grading.</p>
+        <div className="mb-4 grid grid-cols-3 gap-3">
+          <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-gray-800 dark:text-white/90">{sheets.length}</p><p className="text-xs text-gray-400">Sheets</p></div>
+          <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-success-600">{matched}</p><p className="text-xs text-gray-400">Matched</p></div>
+          <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-orange-500">{lowConf}</p><p className="text-xs text-gray-400">Need a look</p></div>
+        </div>
+        <div className="max-h-[45vh] space-y-2 overflow-y-auto">
+          {sheets.map((s) => (
+            <div key={s.student} className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+              <div className="flex items-center gap-2.5">
+                <Avatar name={s.student} src={s.avatar} size={30} />
+                <div>
+                  <p className="text-sm font-medium text-gray-800 dark:text-white/90">{s.student}</p>
+                  <p className="text-xs text-gray-400">{s.pages} page{s.pages > 1 ? "s" : ""} · scan: {s.quality}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Pill tone={qualityTone[s.quality]}>{s.quality}</Pill>
+                {s.matched
+                  ? <Pill tone={s.confidence >= 80 ? "success" : "warning"}>{s.confidence}%</Pill>
+                  : <button onClick={() => show(`Match selected for sheet`)} className="rounded-lg border border-warning-300 bg-warning-50 px-2.5 py-1 text-xs font-medium text-orange-600 dark:border-orange-500/40 dark:bg-warning-500/10">Match student</button>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between">
+          <span className="text-xs text-gray-400">{matched}/{sheets.length} matched · {lowConf} low-confidence will be flagged in Grading</span>
+          <button onClick={() => { show("Sheets sent to AI grading"); setReviewing(false); }} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Confirm &amp; grade →</button>
         </div>
       </Modal>
 

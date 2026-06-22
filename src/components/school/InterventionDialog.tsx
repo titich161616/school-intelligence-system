@@ -30,10 +30,14 @@ export function InterventionDialog({
   const [owner, setOwner] = useState("Ms. Ayesha");
   const [plan, setPlan] = useState(suggested[0] ?? "Assign micro-lessons + targeted practice");
   const [reasonState, setReason] = useState(reason || "Flagged for additional support");
+  const [tier, setTier] = useState("Tier 2 — Targeted");
+  const [due, setDue] = useState("");
+  const [measure, setMeasure] = useState("Reach 70% mastery on flagged topics");
 
   const save = () => {
-    add({ student, risk: riskState, reason: reasonState, action: plan, owner, status: "Open" });
-    log({ teacher: owner, type: "intervention", action: `Created intervention plan — ${student}` });
+    const dueLabel = due ? new Date(due).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "2 weeks";
+    add({ student, risk: riskState, reason: reasonState, action: `${plan} · ${tier.split(" — ")[0]} · review by ${dueLabel}`, owner, status: "Open" });
+    log({ teacher: owner, type: "intervention", action: `Created intervention plan — ${student} (${tier.split(" — ")[0]})` });
     show(`Intervention plan created for ${student.split(" ")[0]} — sent to the Coordinator`);
     onClose();
   };
@@ -66,9 +70,27 @@ export function InterventionDialog({
             </div>
           )}
         </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Owner</label>
-          <input value={owner} onChange={(e) => setOwner(e.target.value)} className={inputCls} />
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Support tier</label>
+            <select value={tier} onChange={(e) => setTier(e.target.value)} className={inputCls}>
+              <option>Tier 1 — Classroom</option><option>Tier 2 — Targeted</option><option>Tier 3 — Intensive</option>
+            </select>
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Owner</label>
+            <input value={owner} onChange={(e) => setOwner(e.target.value)} className={inputCls} />
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Review by</label>
+            <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputCls} />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Success measure</label>
+            <input value={measure} onChange={(e) => setMeasure(e.target.value)} className={inputCls} />
+          </div>
         </div>
       </div>
 

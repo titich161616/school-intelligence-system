@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Pill } from "@/components/school/ui";
 import ParentSummary from "@/components/school/ParentSummary";
+import ParentWeeklyPlan from "@/components/school/ParentWeeklyPlan";
 import { LineTrend, MasteryHeatmap, RadarMastery, BarCompare } from "@/components/school/charts";
 import { HEATMAP_ROWS, SYLLABUS, MASTERY_TOPICS } from "@/lib/mock";
 
@@ -56,6 +57,8 @@ export default function ParentDashboard() {
         </div>
 
         <div className="col-span-12 space-y-6 xl:col-span-4">
+          <ParentWeeklyPlan />
+
           <SectionCard title="Alerts & Recommendations">
             <div className="space-y-2">
               {alerts.map((a) => (

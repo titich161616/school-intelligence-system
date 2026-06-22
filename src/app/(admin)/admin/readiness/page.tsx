@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader, MetricCard, SectionCard, ProgressBar, Donut, Pill } from "@/components/school/ui";
+import { PageHeader, MetricCard, SectionCard, Donut, Pill } from "@/components/school/ui";
 import { LineTrend, DonutChart } from "@/components/school/charts";
-import { GRADE_DISTRIBUTION, MOCK_EXAMS, WEAK_SLO_CLUSTERS } from "@/lib/mock";
+import ReadinessClusters from "@/components/school/ReadinessClusters";
+import { GRADE_DISTRIBUTION, MOCK_EXAMS } from "@/lib/mock";
 
 export const metadata: Metadata = { title: "Board Readiness Engine | School Intelligence System" };
 
@@ -45,20 +46,7 @@ export default function ReadinessPage() {
         </div>
 
         <div className="col-span-12 xl:col-span-7">
-          <SectionCard title="Weak SLO Clusters">
-            <div className="space-y-3">
-              {WEAK_SLO_CLUSTERS.map((c) => (
-                <div key={c.cluster} className="flex items-center gap-4 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
-                  <div className="w-44 shrink-0">
-                    <p className="text-sm font-medium text-gray-800 dark:text-white/90">{c.cluster}</p>
-                    <p className="text-xs text-gray-400">{c.slos} SLOs · {c.students} students</p>
-                  </div>
-                  <ProgressBar value={c.avg} tone={c.avg < 55 ? "error" : "warning"} />
-                  <span className="w-12 text-right text-sm font-medium text-gray-700 dark:text-gray-300">{c.avg}%</span>
-                </div>
-              ))}
-            </div>
-          </SectionCard>
+          <ReadinessClusters />
         </div>
         <div className="col-span-12 xl:col-span-5">
           <SectionCard title="Readiness Score">

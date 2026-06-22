@@ -1,10 +1,18 @@
 "use client";
 import { useState } from "react";
 import { SectionCard, Pill } from "@/components/school/ui";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/school/Toast";
 import { AI_SUGGESTED_QUESTIONS } from "@/lib/mock";
 
-type Msg = { role: "user" | "ai"; text: string; evidence?: { label: string; value: string }[]; actions?: string[] };
+type Msg = { role: "user" | "ai"; text: string; evidence?: { label: string; value: string }[]; actions?: string[]; followups?: string[] };
+
+const FOLLOWUPS = ["Which Grade 8 students are most at risk?", "Show the recommended micro-lesson plan", "How does this compare to last month?"];
+const ACTION_DETAIL: Record<string, string> = {
+  "Create Grade 8 intervention": "Open an intervention case for the 124 flagged Grade 8 students, assigned to their coordinators with a 2-week review.",
+  "Assign micro-lessons": "Push the Fractions & Word Problems micro-lesson pathways to all 124 flagged students.",
+  "Notify Grade 8 teachers": "Send an in-app summary of this analysis to all Grade 8 Math teachers.",
+};
 
 const ANSWER =
   "Based on this week's signals: Grade 8 is the most at-risk cohort (readiness 66%, coverage behind by 2 topics). Fractions and Word Problems are the weakest areas school-wide. I'd prioritise reteaching in Grade 8 Math and assigning micro-lesson pathways to the 124 flagged students.";
@@ -22,12 +30,14 @@ export default function SchoolBrain() {
     { role: "ai", text: "Hello! I'm your School Intelligence Brain. Ask me anything about coverage, readiness, risk, wellbeing or teaching quality across the school." },
   ]);
   const [input, setInput] = useState("");
+  const [pending, setPending] = useState<string | null>(null);
 
   const send = (text: string) => {
     if (!text.trim()) return;
-    setMessages((m) => [...m, { role: "user", text }, { role: "ai", text: ANSWER, evidence: EVIDENCE, actions: ACTIONS }]);
+    setMessages((m) => [...m, { role: "user", text }, { role: "ai", text: ANSWER, evidence: EVIDENCE, actions: ACTIONS, followups: FOLLOWUPS }]);
     setInput("");
   };
+  const confirmAction = () => { if (pending) show(`${pending} ✓`); setPending(null); };
 
   return (
     <div>
@@ -69,9 +79,19 @@ export default function SchoolBrain() {
                       {m.actions && (
                         <div className="flex flex-wrap items-center gap-2">
                           {m.actions.map((a) => (
-                            <button key={a} onClick={() => show(`${a} ✓`)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-medium text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:text-brand-400 dark:hover:bg-brand-500/10">{a}</button>
+                            <button key={a} onClick={() => setPending(a)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-medium text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:text-brand-400 dark:hover:bg-brand-500/10">{a}</button>
                           ))}
                           <button onClick={() => show("Report exported")} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400">↗ Export</button>
+                        </div>
+                      )}
+                      {m.followups && (
+                        <div>
+                          <p className="mb-1.5 text-[11px] font-medium uppercase text-gray-400">Follow-up</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {m.followups.map((f) => (
+                              <button key={f} onClick={() => send(f)} className="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600 transition hover:border-brand-300 hover:text-brand-500 dark:border-gray-700 dark:text-gray-400">{f}</button>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -113,6 +133,20 @@ export default function SchoolBrain() {
           </SectionCard>
         </div>
       </div>
+
+      {/* Action confirmation */}
+      <Modal isOpen={!!pending} onClose={() => setPending(null)} className="m-4 max-w-md p-6">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Confirm action</h3>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">The AI Brain is about to take an action on your school&apos;s data.</p>
+        <div className="mt-4 rounded-xl border border-brand-200 bg-brand-25 p-3 dark:border-brand-500/30 dark:bg-brand-500/10">
+          <p className="text-sm font-medium text-gray-800 dark:text-white/90">{pending}</p>
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{pending ? ACTION_DETAIL[pending] ?? "This will run the selected action." : ""}</p>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={() => setPending(null)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
+          <button onClick={confirmAction} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Confirm &amp; run</button>
+        </div>
+      </Modal>
     </div>
   );
 }

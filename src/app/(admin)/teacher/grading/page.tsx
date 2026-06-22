@@ -17,6 +17,9 @@ export default function GradingPage() {
   const [overrides, setOverrides] = useState<Record<number, number>>({});
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [scriptOpen, setScriptOpen] = useState(false);
+  const [releaseOpen, setReleaseOpen] = useState(false);
+  const [notifyStudents, setNotifyStudents] = useState(true);
+  const [notifyParents, setNotifyParents] = useState(true);
   const [adjustVal, setAdjustVal] = useState(0);
   const [adjustReason, setAdjustReason] = useState("");
 
@@ -112,9 +115,9 @@ export default function GradingPage() {
                 </tbody>
               </table>
             </div>
-            <div className="mt-4 flex items-center justify-between">
-              <ActionButton toast="Selected results approved" className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Approve Selected</ActionButton>
-              <ActionButton toast="All 24 results approved" className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Approve All Results</ActionButton>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <ActionButton toast="All 24 results approved" className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Approve All Results</ActionButton>
+              <button onClick={() => setReleaseOpen(true)} className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Preview &amp; Release Results →</button>
             </div>
           </SectionCard>
         </div>
@@ -227,6 +230,54 @@ export default function GradingPage() {
         <div className="mt-6 flex justify-end gap-2">
           <button onClick={() => { setScriptOpen(false); openAdjust(); }} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Adjust Score</button>
           <button onClick={() => { show(`${row.student}'s response approved`); setScriptOpen(false); }} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Approve</button>
+        </div>
+      </Modal>
+
+      {/* Result Release Preview */}
+      <Modal isOpen={releaseOpen} onClose={() => setReleaseOpen(false)} className="m-4 max-w-2xl p-6">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Release Results</h3>
+        <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">Preview exactly what students and parents will receive before you release.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Student view */}
+          <div>
+            <p className="mb-1.5 text-xs font-medium uppercase text-gray-400">Student sees</p>
+            <div className="rounded-2xl border border-gray-100 p-4 dark:border-gray-800">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-gray-800 dark:text-white/90">Photosynthesis Quiz</span>
+                <span className="rounded-full bg-success-50 px-2.5 py-0.5 text-sm font-bold text-success-600 dark:bg-success-500/10">76%</span>
+              </div>
+              <p className="mt-1 text-xs text-gray-400">Grade 7 Science · 24 questions</p>
+              <div className="mt-3 rounded-xl bg-gray-50 p-3 text-xs text-gray-600 dark:bg-white/[0.03] dark:text-gray-300">
+                <p className="font-medium text-gray-700 dark:text-gray-200">What went well</p>
+                <p>Strong on light-reaction basics.</p>
+                <p className="mt-1.5 font-medium text-gray-700 dark:text-gray-200">Focus next</p>
+                <p>Revisit the role of chlorophyll — a 12-min micro-lesson is ready for you.</p>
+              </div>
+            </div>
+          </div>
+          {/* Parent view */}
+          <div>
+            <p className="mb-1.5 text-xs font-medium uppercase text-gray-400">Parent sees</p>
+            <div className="rounded-2xl border border-gray-100 p-4 dark:border-gray-800">
+              <div className="flex items-center gap-2"><span>📈</span><span className="text-sm font-medium text-gray-800 dark:text-white/90">Ayesha&apos;s quiz result</span></div>
+              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">Ayesha scored <span className="font-semibold">76%</span> on the Photosynthesis quiz — above the class average.</p>
+              <div className="mt-3 rounded-xl bg-brand-25 p-3 text-xs text-gray-600 dark:bg-brand-500/10 dark:text-gray-300">
+                <p className="font-medium text-gray-700 dark:text-gray-200">How you can help</p>
+                <p>Spend 10 minutes reviewing chlorophyll together this week. We&apos;ve added a guided activity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-5 space-y-2">
+          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"><input type="checkbox" checked={notifyStudents} onChange={(e) => setNotifyStudents(e.target.checked)} className="size-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500" /> Notify students in-app</label>
+          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"><input type="checkbox" checked={notifyParents} onChange={(e) => setNotifyParents(e.target.checked)} className="size-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500" /> Send parent summaries</label>
+        </div>
+        <div className="mt-5 flex items-center justify-between">
+          <span className="text-xs text-gray-400">24 results · {[notifyStudents && "students", notifyParents && "parents"].filter(Boolean).join(" & ") || "no one"} notified</span>
+          <div className="flex gap-2">
+            <button onClick={() => setReleaseOpen(false)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
+            <button onClick={() => { show("Results released to students & parents"); setReleaseOpen(false); }} className="rounded-lg bg-success-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-success-600">Release results ✓</button>
+          </div>
         </div>
       </Modal>
     </div>
