@@ -28,6 +28,36 @@ export const STUDENTS: Student[] = [
   { id: "aisha-khan", name: "Aisha Khan", avatar: "/images/user/user-03.jpg", grade: "6", section: "B", mastery: 93, attendance: 98, homework: 96, risk: "low", weakTopics: [], trend: [85, 87, 89, 91, 92, 93] },
   { id: "hira-ahmad", name: "Hira Ahmad", avatar: "/images/user/user-06.jpg", grade: "6", section: "B", mastery: 60, attendance: 70, homework: 55, risk: "high", weakTopics: ["Decimals", "Fractions"], trend: [64, 62, 61, 60, 60, 60] },
   { id: "erik-tanner", name: "Erik Tanner", avatar: "/images/user/user-07.jpg", grade: "6", section: "B", mastery: 80, attendance: 93, homework: 84, risk: "low", weakTopics: ["Reading Comp."], trend: [70, 73, 75, 77, 79, 80] },
+  // Grade 6 A
+  { id: "hamza-sheikh", name: "Hamza Sheikh", avatar: "/images/user/user-01.jpg", grade: "6", section: "A", mastery: 82, attendance: 95, homework: 88, risk: "low", weakTopics: ["Word Problems"], trend: [74, 76, 78, 80, 81, 82] },
+  { id: "ali-raza", name: "Ali Raza", avatar: "/images/user/user-02.jpg", grade: "6", section: "A", mastery: 74, attendance: 90, homework: 79, risk: "watch", weakTopics: ["Fractions"], trend: [68, 70, 71, 72, 73, 74] },
+  { id: "sana-malik", name: "Sana Malik", avatar: "/images/user/user-03.jpg", grade: "6", section: "A", mastery: 88, attendance: 97, homework: 92, risk: "low", weakTopics: [], trend: [80, 82, 84, 86, 87, 88] },
+  { id: "owais-khan", name: "Owais Khan", avatar: "/images/user/user-04.jpg", grade: "6", section: "A", mastery: 61, attendance: 83, homework: 64, risk: "high", weakTopics: ["Fractions", "Decimals"], trend: [66, 64, 63, 62, 61, 61] },
+  // Grade 7 A
+  { id: "zain-abbas", name: "Zain Abbas", avatar: "/images/user/user-05.jpg", grade: "7", section: "A", mastery: 79, attendance: 94, homework: 85, risk: "low", weakTopics: ["Algebra"], trend: [71, 73, 75, 77, 78, 79] },
+  { id: "areeba-siddiqui", name: "Areeba Siddiqui", avatar: "/images/user/user-06.jpg", grade: "7", section: "A", mastery: 70, attendance: 89, homework: 76, risk: "watch", weakTopics: ["Geometry"], trend: [64, 66, 67, 68, 69, 70] },
+  { id: "daniyal-khan", name: "Daniyal Khan", avatar: "/images/user/user-07.jpg", grade: "7", section: "A", mastery: 58, attendance: 80, homework: 60, risk: "high", weakTopics: ["Algebra", "Ratios"], trend: [63, 61, 60, 59, 58, 58] },
+  // Grade 7 B
+  { id: "bilal-aslam", name: "Bilal Aslam", avatar: "/images/user/user-08.jpg", grade: "7", section: "B", mastery: 52, attendance: 78, homework: 55, risk: "high", weakTopics: ["Algebra", "Reading Comp."], trend: [58, 56, 54, 53, 52, 52] },
+  { id: "nimra-tariq", name: "Nimra Tariq", avatar: "/images/user/user-01.jpg", grade: "7", section: "B", mastery: 61, attendance: 85, homework: 66, risk: "watch", weakTopics: ["Geometry"], trend: [66, 64, 63, 62, 61, 61] },
+  { id: "saad-iqbal", name: "Saad Iqbal", avatar: "/images/user/user-02.jpg", grade: "7", section: "B", mastery: 47, attendance: 74, homework: 50, risk: "high", weakTopics: ["Algebra", "Ratios", "Reading Comp."], trend: [54, 52, 50, 49, 47, 47] },
+  { id: "hassan-javed", name: "Hassan Javed", avatar: "/images/user/user-03.jpg", grade: "7", section: "B", mastery: 64, attendance: 86, homework: 68, risk: "watch", weakTopics: ["Ratios"], trend: [60, 61, 62, 63, 64, 64] },
+  // Grade 8 A
+  { id: "usman-farooq", name: "Usman Farooq", avatar: "/images/user/user-04.jpg", grade: "8", section: "A", mastery: 78, attendance: 93, homework: 83, risk: "low", weakTopics: ["Trigonometry"], trend: [70, 72, 74, 76, 77, 78] },
+  { id: "mahnoor-ali", name: "Mahnoor Ali", avatar: "/images/user/user-05.jpg", grade: "8", section: "A", mastery: 69, attendance: 88, homework: 74, risk: "watch", weakTopics: ["Algebra"], trend: [63, 65, 66, 67, 68, 69] },
+  { id: "talha-mahmood", name: "Talha Mahmood", avatar: "/images/user/user-06.jpg", grade: "8", section: "A", mastery: 60, attendance: 81, homework: 63, risk: "high", weakTopics: ["Trigonometry", "Algebra"], trend: [65, 63, 62, 61, 60, 60] },
+  // Grade 8 B
+  { id: "faizan-ahmed", name: "Faizan Ahmed", avatar: "/images/user/user-07.jpg", grade: "8", section: "B", mastery: 66, attendance: 86, homework: 70, risk: "watch", weakTopics: ["Geometry"], trend: [62, 63, 64, 65, 66, 66] },
+  { id: "iqra-naseem", name: "Iqra Naseem", avatar: "/images/user/user-08.jpg", grade: "8", section: "B", mastery: 58, attendance: 79, homework: 60, risk: "high", weakTopics: ["Algebra", "Geometry"], trend: [64, 62, 60, 59, 58, 58] },
+  { id: "rehan-shah", name: "Rehan Shah", avatar: "/images/user/user-01.jpg", grade: "8", section: "B", mastery: 70, attendance: 89, homework: 75, risk: "watch", weakTopics: ["Trigonometry"], trend: [64, 66, 67, 68, 69, 70] },
+  // Grade 9 A
+  { id: "ahsan-riaz", name: "Ahsan Riaz", avatar: "/images/user/user-02.jpg", grade: "9", section: "A", mastery: 81, attendance: 95, homework: 86, risk: "low", weakTopics: ["Physics: Motion"], trend: [73, 75, 77, 79, 80, 81] },
+  { id: "komal-yousaf", name: "Komal Yousaf", avatar: "/images/user/user-03.jpg", grade: "9", section: "A", mastery: 72, attendance: 90, homework: 77, risk: "watch", weakTopics: ["Chemistry: Bonding"], trend: [66, 68, 69, 70, 71, 72] },
+  { id: "junaid-akhtar", name: "Junaid Akhtar", avatar: "/images/user/user-04.jpg", grade: "9", section: "A", mastery: 64, attendance: 83, homework: 67, risk: "high", weakTopics: ["Physics: Motion", "Algebra"], trend: [69, 67, 66, 65, 64, 64] },
+  // Grade 10 A
+  { id: "hamid-raza", name: "Hamid Raza", avatar: "/images/user/user-05.jpg", grade: "10", section: "A", mastery: 69, attendance: 88, homework: 73, risk: "watch", weakTopics: ["Calculus"], trend: [63, 65, 66, 67, 68, 69] },
+  { id: "sadia-khan", name: "Sadia Khan", avatar: "/images/user/user-06.jpg", grade: "10", section: "A", mastery: 60, attendance: 80, homework: 62, risk: "high", weakTopics: ["Calculus", "Trigonometry"], trend: [66, 64, 62, 61, 60, 60] },
+  { id: "waleed-anwar", name: "Waleed Anwar", avatar: "/images/user/user-07.jpg", grade: "10", section: "A", mastery: 73, attendance: 91, homework: 78, risk: "low", weakTopics: ["Statistics"], trend: [67, 69, 70, 71, 72, 73] },
 ];
 
 export type ClassInfo = {
