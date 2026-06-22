@@ -161,7 +161,8 @@ export const PENDING_TASKS = [
   { title: "Create revision worksheet — Fractions", tag: "Instruction", tone: "success", due: "Due in 3 days" },
 ] as const;
 
-export const INTERVENTIONS = [
+export type Intervention = { student: string; risk: string; reason: string; action: string; owner: string; status: string };
+export const INTERVENTIONS: Intervention[] = [
   { student: "Fatima Noor", risk: "high", reason: "Fractions < 50%, attendance dropping", action: "Assign micro-lessons + parent call", owner: "Ms. Ayesha", status: "Open" },
   { student: "Zara Ahmed", risk: "high", reason: "3 weak topics, homework 52%", action: "Small-group remediation", owner: "Ms. Ayesha", status: "In progress" },
   { student: "Hira Ahmad", risk: "high", reason: "Attendance 70%, decimals slipping", action: "Counselor + revised study plan", owner: "Mr. Idris", status: "Open" },

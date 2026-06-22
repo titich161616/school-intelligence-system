@@ -1,27 +1,30 @@
-import type { Metadata } from "next";
+"use client";
 import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill, Tone } from "@/components/school/ui";
-import { ActionButton } from "@/components/school/Toast";
-import { INTERVENTIONS } from "@/lib/mock";
-
-export const metadata: Metadata = { title: "Interventions | School Intelligence System" };
+import { CreateInterventionButton } from "@/components/school/InterventionDialog";
+import { useInterventions } from "@/components/school/InterventionsStore";
 
 const statusTone: Record<string, Tone> = { Open: "warning", "In progress": "brand", Resolved: "success" };
 
 export default function InterventionsPage() {
+  const { items: INTERVENTIONS } = useInterventions();
+  const high = INTERVENTIONS.filter((i) => i.risk === "high").length;
+  const watch = INTERVENTIONS.filter((i) => i.risk === "watch").length;
+  const inProgress = INTERVENTIONS.filter((i) => i.status === "In progress").length;
+
   return (
     <div>
       <PageHeader
         title="Intervention Center"
         subtitle="Predicted academic risk turned into clear, trackable intervention plans."
-        actions={<ActionButton toast="New intervention plan started" className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">+ New Intervention</ActionButton>}
+        actions={<CreateInterventionButton student="New student" label="+ New Intervention" />}
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <MetricCard tone="error" label="High Risk" value="3" sub="Need action now" />
-        <MetricCard tone="warning" label="On Watch" value="2" />
-        <MetricCard tone="brand" label="In Progress" value="2" />
-        <MetricCard tone="success" label="Resolved (term)" value="18" />
+        <MetricCard tone="error" label="High Risk" value={high} sub="Need action now" />
+        <MetricCard tone="warning" label="On Watch" value={watch} />
+        <MetricCard tone="brand" label="In Progress" value={inProgress} />
+        <MetricCard tone="success" label="Resolved (term)" value={18} />
       </div>
 
       <SectionCard title="Active Intervention Plans">

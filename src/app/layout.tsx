@@ -7,6 +7,7 @@ import { SidebarProvider } from "@/context/SidebarContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ToastProvider } from "@/components/school/Toast";
 import { AssessmentsProvider } from "@/components/school/AssessmentsStore";
+import { InterventionsProvider } from "@/components/school/InterventionsStore";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -23,7 +24,9 @@ export default function RootLayout({
         <ThemeProvider>
           <SidebarProvider>
             <ToastProvider>
-              <AssessmentsProvider>{children}</AssessmentsProvider>
+              <AssessmentsProvider>
+                <InterventionsProvider>{children}</InterventionsProvider>
+              </AssessmentsProvider>
             </ToastProvider>
           </SidebarProvider>
         </ThemeProvider>

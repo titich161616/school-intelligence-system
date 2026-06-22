@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SectionCard, MetricCard, ProgressBar, Pill, Donut } from "@/components/school/ui";
-import { ActionButton } from "@/components/school/Toast";
+import { CreateInterventionButton } from "@/components/school/InterventionDialog";
 import { LineTrend, RadarMastery } from "@/components/school/charts";
 import { Student, MASTERY_TOPICS } from "@/lib/mock";
 
@@ -45,7 +45,12 @@ export default function StudentTwinView({
           {headerActions ?? (
             <>
               <Link href={L.lesson} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Assign Micro-Lessons</Link>
-              <ActionButton toast={`Intervention created for ${s.name.split(" ")[0]}`} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Create Intervention</ActionButton>
+              <CreateInterventionButton
+                student={s.name}
+                risk={s.risk === "low" ? "watch" : s.risk}
+                reason={s.weakTopics.length ? `Weak in ${s.weakTopics.join(", ")}` : "Needs support"}
+                suggested={["Assign micro-lessons + targeted practice", "Small-group remediation", "Parent involvement + home support"]}
+              />
             </>
           )}
         </div>

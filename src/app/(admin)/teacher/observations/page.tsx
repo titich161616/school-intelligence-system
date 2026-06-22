@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { PageHeader, SectionCard, Avatar, Pill } from "@/components/school/ui";
 import { useToast } from "@/components/school/Toast";
+import { InterventionDialog } from "@/components/school/InterventionDialog";
 import { OBSERVATION_FLAGS, STUDENTS } from "@/lib/mock";
 
 const SUGGESTIONS: Record<string, string[]> = {
@@ -13,8 +15,10 @@ const SUGGESTIONS: Record<string, string[]> = {
 
 export default function ObservationsPage() {
   const { show } = useToast();
+  const router = useRouter();
   const [student, setStudent] = useState(STUDENTS[2].id); // Fatima
   const [flags, setFlags] = useState<string[]>(["Confidence Issues"]);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const toggle = (f: string) => setFlags((p) => (p.includes(f) ? p.filter((x) => x !== f) : [...p, f]));
   const suggestions = flags.flatMap((f) => SUGGESTIONS[f] ?? []);
@@ -70,8 +74,8 @@ export default function ObservationsPage() {
                   </div>
                 ))}
                 <div className="mt-3 flex gap-2">
-                  <button onClick={() => show("Intervention plan created")} className="flex-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Create Intervention Plan</button>
-                  <button onClick={() => show("Parent notified")} className="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Involve Parent</button>
+                  <button onClick={() => setDialogOpen(true)} className="flex-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Create Intervention Plan</button>
+                  <button onClick={() => { show("Opening message to parent"); router.push("/teacher/messages"); }} className="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Involve Parent</button>
                 </div>
               </div>
             ) : (
@@ -101,6 +105,15 @@ export default function ObservationsPage() {
           </SectionCard>
         </div>
       </div>
+
+      <InterventionDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        student={chosen.name}
+        risk={chosen.risk === "low" ? "watch" : chosen.risk}
+        reason={flags.length ? `Observed: ${flags.join(", ")}` : "Classroom observation"}
+        suggested={suggestions.length ? suggestions : ["Assign micro-lessons + targeted practice"]}
+      />
     </div>
   );
 }

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader, SectionCard, Pill } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
+import LessonResources from "@/components/school/LessonResources";
 
 export const metadata: Metadata = { title: "Lesson Support | School Intelligence System" };
-
-const resources = [
-  { icon: "📘", title: "Lesson Guide", desc: "Step-by-step plan with objectives, activities and discussion prompts.", tone: "brand" },
-  { icon: "📝", title: "Worksheet", desc: "Practice problems aligned to today's objectives.", tone: "success" },
-  { icon: "📄", title: "Revision Sheet", desc: "Key concepts and worked examples for quick revision.", tone: "purple" },
-];
 
 const lesson = [
   { tag: "Learning Objective", body: "Students will be able to identify, represent and compare simple fractions using visual models and number lines." },
@@ -23,24 +18,7 @@ export default function LessonSupportPage() {
     <div>
       <PageHeader title="Grade 6 Math — Lesson Support" subtitle="Section B · Current chapter: Fractions & Decimals · Room 204" badge={<Pill tone="brand">Lesson 1 of 4</Pill>} />
 
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {resources.map((r) => (
-          <div key={r.title} className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
-            <div className="flex items-center gap-3">
-              <span className={`flex size-11 items-center justify-center rounded-xl text-lg ${
-                r.tone === "brand" ? "bg-brand-50" : r.tone === "success" ? "bg-success-50" : "bg-purple-100"
-              }`}>{r.icon}</span>
-              <h3 className="text-base font-medium text-gray-800 dark:text-white/90">{r.title}</h3>
-            </div>
-            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">{r.desc}</p>
-            <div className="mt-4 flex gap-2">
-              <ActionButton toast={`${r.title} preview opened`} tone="info" className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Preview</ActionButton>
-              <ActionButton toast={`${r.title} downloaded`} tone="info" className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Download</ActionButton>
-              <ActionButton toast={`Sent ${r.title} to print`} tone="info" className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Print</ActionButton>
-            </div>
-          </div>
-        ))}
-      </div>
+      <LessonResources />
 
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-8">
