@@ -229,12 +229,14 @@ export const ROLES: Record<Role, RoleConfig> = {
           { name: "Teaching Quality", path: "/principal/teaching-quality", icon: Icons.quality },
           { name: "Board Readiness", path: "/principal/readiness", icon: Icons.target },
           { name: "Interventions", path: "/principal/interventions", icon: Icons.intervention },
+          { name: "Students", path: "/principal/students", icon: Icons.students },
           { name: "Teacher Performance", path: "/principal/teachers", icon: Icons.performance },
         ],
       },
       {
-        title: "Insights",
+        title: "Community & Insights",
         items: [
+          { name: "Parent Engagement", path: "/principal/parent-engagement", icon: Icons.messages },
           { name: "Wellbeing Trends", path: "/principal/wellbeing", icon: Icons.wellbeing },
           { name: "AI School Brain", path: "/principal/ai-brain", icon: Icons.brain },
         ],

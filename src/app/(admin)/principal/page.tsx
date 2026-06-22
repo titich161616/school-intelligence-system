@@ -142,7 +142,7 @@ export default function PrincipalCommandCenter() {
             </div>
           </SectionCard>
 
-          <SectionCard title="Parent Engagement" action={<Link href="/principal/comparisons" className="text-xs font-medium text-brand-500">Report →</Link>}>
+          <SectionCard title="Parent Engagement" action={<Link href="/principal/parent-engagement" className="text-xs font-medium text-brand-500">Full report →</Link>}>
             <div className="grid grid-cols-2 gap-3">
               {[
                 { l: "Summaries Sent", v: PARENT_ENGAGEMENT.sent, up: true },
@@ -153,6 +153,15 @@ export default function PrincipalCommandCenter() {
                 <div key={m.l} className="rounded-xl border border-gray-100 p-3 dark:border-gray-800">
                   <p className="text-xs text-gray-400">{m.l}</p>
                   <p className={`mt-1 text-xl font-bold ${m.up ? "text-gray-800 dark:text-white/90" : "text-orange-500"}`}>{m.v}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mb-2 mt-4 text-xs font-medium uppercase text-gray-400">Recommended Actions</p>
+            <div className="space-y-2">
+              {PARENT_ENGAGEMENT.actions.map((a) => (
+                <div key={a.text} className="flex items-center justify-between gap-2 rounded-xl border border-gray-100 p-2.5 dark:border-gray-800">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{a.text}</span>
+                  <ActionButton toast={a.toast} className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-600">{a.btn}</ActionButton>
                 </div>
               ))}
             </div>

@@ -321,6 +321,23 @@ export const PARENT_ENGAGEMENT = {
   ],
 };
 
+/* Parent Engagement — full page detail */
+export const PE_OPEN_TREND = [58, 61, 63, 66, 68, 70, 72];
+export const PE_BY_GRADE = [
+  { grade: "Grade 6 A", sent: 38, open: 84, response: 47, nonResp: 3, tone: "success" },
+  { grade: "Grade 6 B", sent: 41, open: 79, response: 41, nonResp: 5, tone: "success" },
+  { grade: "Grade 7 A", sent: 36, open: 70, response: 33, nonResp: 6, tone: "warning" },
+  { grade: "Grade 7 B", sent: 34, open: 58, response: 26, nonResp: 9, tone: "error" },
+  { grade: "Grade 8 A", sent: 40, open: 76, response: 38, nonResp: 4, tone: "success" },
+  { grade: "Grade 8 B", sent: 33, open: 64, response: 29, nonResp: 4, tone: "warning" },
+];
+export const PE_NON_RESPONSIVE = [
+  { parent: "Mr. Rehman", child: "Bilal Rehman", grade: "Grade 7 B", last: "21 days ago", attempts: 3 },
+  { parent: "Mrs. Ali", child: "Yusuf Ali", grade: "Grade 7 A", last: "16 days ago", attempts: 2 },
+  { parent: "Mr. Ahmad", child: "Hira Ahmad", grade: "Grade 7 B", last: "14 days ago", attempts: 2 },
+  { parent: "Mrs. Noor", child: "Fatima Noor", grade: "Grade 8 B", last: "12 days ago", attempts: 1 },
+];
+
 /* ===== Teaching Quality Analytics (slide 38) ===== */
 export const TQ_KPIS = [
   { label: "Average Syllabus Coverage", value: "78%", delta: "6%", up: true, tone: "brand" },
