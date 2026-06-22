@@ -1,21 +1,43 @@
 "use client";
 import { useState } from "react";
 import { PageHeader, SectionCard, ProgressBar, Pill, Tone } from "@/components/school/ui";
-import { ActionButton } from "@/components/school/Toast";
+import { ActionButton, useToast } from "@/components/school/Toast";
+import { Modal } from "@/components/ui/modal";
 import { CURRICULUM, SLO_GOALS, CONTENT_BANK } from "@/lib/mock";
 
 const TABS = ["Curriculum & Books", "SLO Goals", "Content & Rubrics"] as const;
 const statusTone: Record<string, Tone> = { approved: "success", pending: "warning", draft: "light" };
+const selCls = "w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300";
+
+const unitsFor = (book: string, n: number) =>
+  Array.from({ length: n }, (_, i) => `Unit ${i + 1} — ${["Number & Place Value", "Fractions & Decimals", "Ratio & Proportion", "Algebra Basics", "Geometry", "Measurement", "Data & Probability", "Mensuration"][i % 8]}`);
 
 export default function CurriculumPage() {
+  const { show } = useToast();
   const [tab, setTab] = useState<(typeof TABS)[number]>("Curriculum & Books");
+  const [addOpen, setAddOpen] = useState(false);
+  const [unitsBook, setUnitsBook] = useState<(typeof CURRICULUM)[number] | null>(null);
+  const [approvedBooks, setApprovedBooks] = useState<Set<string>>(new Set(CURRICULUM.filter((c) => c.approved).map((c) => c.book)));
+  const [approvedContent, setApprovedContent] = useState<Set<string>>(new Set(CONTENT_BANK.filter((c) => c.status === "approved").map((c) => c.title)));
+
+  // add form
+  const [fType, setFType] = useState("Book");
+  const [fName, setFName] = useState("");
+  const [fGrade, setFGrade] = useState("6");
+  const [fSubject, setFSubject] = useState("Mathematics");
+
+  const saveAdd = () => {
+    if (!fName.trim()) { show("Enter a name first", "error"); return; }
+    show(`${fType} “${fName}” added to ${fSubject} Grade ${fGrade}`);
+    setAddOpen(false); setFName("");
+  };
 
   return (
     <div>
       <PageHeader
         title="Curriculum & SLOs"
         subtitle="The foundation — approved books and SLO goals become structured academic assets."
-        actions={<ActionButton toast="New item added" className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">+ Add</ActionButton>}
+        actions={<button onClick={() => setAddOpen(true)} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">+ Add</button>}
       />
 
       <div className="mb-6 inline-flex flex-wrap rounded-xl border border-gray-200 bg-white p-1 dark:border-gray-800 dark:bg-white/[0.03]">
@@ -27,18 +49,24 @@ export default function CurriculumPage() {
       {tab === "Curriculum & Books" && (
         <SectionCard title="Approved Books & Units">
           <div className="space-y-3">
-            {CURRICULUM.map((c) => (
-              <div key={c.book} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-4 dark:border-gray-800">
-                <div>
-                  <p className="font-medium text-gray-800 dark:text-white/90">{c.book}</p>
-                  <p className="text-xs text-gray-400">Grade {c.grade} {c.subject} · {c.units} units mapped</p>
+            {CURRICULUM.map((c) => {
+              const approved = approvedBooks.has(c.book);
+              return (
+                <div key={c.book} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-4 dark:border-gray-800">
+                  <div>
+                    <p className="font-medium text-gray-800 dark:text-white/90">{c.book}</p>
+                    <p className="text-xs text-gray-400">Grade {c.grade} {c.subject} · {c.units} units mapped</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {approved ? <Pill tone="success">Approved</Pill> : <Pill tone="warning">Pending approval</Pill>}
+                    <button onClick={() => setUnitsBook(c)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">View units</button>
+                    {!approved && (
+                      <button onClick={() => { setApprovedBooks((p) => new Set(p).add(c.book)); show(`${c.book} approved`); }} className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-600">Approve</button>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  {c.approved ? <Pill tone="success">Approved</Pill> : <Pill tone="warning">Pending approval</Pill>}
-                  <ActionButton toast={`${c.book} — units opened`} tone="info" className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">View units</ActionButton>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </SectionCard>
       )}
@@ -75,24 +103,70 @@ export default function CurriculumPage() {
       {tab === "Content & Rubrics" && (
         <SectionCard title="Content, Rubrics & Lesson Assets — Approval Bank">
           <div className="space-y-2">
-            {CONTENT_BANK.map((c) => (
-              <div key={c.title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
-                <div className="flex items-center gap-3">
-                  <Pill tone="brand">{c.type}</Pill>
-                  <div>
-                    <p className="text-sm font-medium text-gray-800 dark:text-white/90">{c.title}</p>
-                    <p className="text-xs text-gray-400">{c.subject} · {c.owner}</p>
+            {CONTENT_BANK.map((c) => {
+              const approved = approvedContent.has(c.title);
+              return (
+                <div key={c.title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+                  <div className="flex items-center gap-3">
+                    <Pill tone="brand">{c.type}</Pill>
+                    <div>
+                      <p className="text-sm font-medium text-gray-800 dark:text-white/90">{c.title}</p>
+                      <p className="text-xs text-gray-400">{c.subject} · {c.owner}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Pill tone={approved ? "success" : statusTone[c.status]}>{approved ? "Approved" : c.status[0].toUpperCase() + c.status.slice(1)}</Pill>
+                    {!approved && <button onClick={() => { setApprovedContent((p) => new Set(p).add(c.title)); show(`${c.title} approved`); }} className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-600">Approve</button>}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Pill tone={statusTone[c.status]}>{c.status[0].toUpperCase() + c.status.slice(1)}</Pill>
-                  {c.status !== "approved" && <ActionButton toast={`${c.title} approved`} className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-600">Approve</ActionButton>}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </SectionCard>
       )}
+
+      {/* Add modal */}
+      <Modal isOpen={addOpen} onClose={() => setAddOpen(false)} className="m-4 max-w-lg p-6">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Add to Curriculum</h3>
+        <p className="mt-0.5 text-sm text-gray-400">Register a new book, SLO set, or content asset.</p>
+        <div className="mt-5 space-y-4">
+          <div><label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Type</label>
+            <select value={fType} onChange={(e) => setFType(e.target.value)} className={selCls}>{["Book", "SLO Set", "Rubric", "Lesson Asset"].map((t) => <option key={t}>{t}</option>)}</select></div>
+          <div><label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Name</label>
+            <input value={fName} onChange={(e) => setFName(e.target.value)} placeholder="e.g. Oxford New Syllabus Maths D1" className={selCls} /></div>
+          <div className="grid grid-cols-2 gap-4">
+            <div><label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Grade</label>
+              <select value={fGrade} onChange={(e) => setFGrade(e.target.value)} className={selCls}>{["6", "7", "8", "9", "10"].map((g) => <option key={g}>{g}</option>)}</select></div>
+            <div><label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Subject</label>
+              <select value={fSubject} onChange={(e) => setFSubject(e.target.value)} className={selCls}>{["Mathematics", "Science", "English", "Social Studies"].map((s) => <option key={s}>{s}</option>)}</select></div>
+          </div>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={() => setAddOpen(false)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
+          <button onClick={saveAdd} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Add to Curriculum</button>
+        </div>
+      </Modal>
+
+      {/* View units modal */}
+      <Modal isOpen={!!unitsBook} onClose={() => setUnitsBook(null)} className="m-4 max-w-lg p-6">
+        {unitsBook && (
+          <>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">{unitsBook.book}</h3>
+            <p className="mt-0.5 text-sm text-gray-400">Grade {unitsBook.grade} {unitsBook.subject} · {unitsBook.units} units</p>
+            <div className="mt-4 max-h-80 space-y-2 overflow-y-auto">
+              {unitsFor(unitsBook.book, unitsBook.units).map((u, i) => (
+                <div key={i} className="flex items-center justify-between rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{u}</span>
+                  <Pill tone={i < unitsBook.units - 2 ? "success" : "warning"}>{i < unitsBook.units - 2 ? "Mapped" : "Pending"}</Pill>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 flex justify-end">
+              <ActionButton toast={`${unitsBook.book} units synced to SLOs`} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Sync units → SLOs</ActionButton>
+            </div>
+          </>
+        )}
+      </Modal>
     </div>
   );
 }

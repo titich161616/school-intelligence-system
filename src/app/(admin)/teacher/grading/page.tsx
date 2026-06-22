@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill, Tone } from "@/components/school/ui";
 import { ActionButton, useToast } from "@/components/school/Toast";
+import { Modal } from "@/components/ui/modal";
 import { GRADE_ROWS } from "@/lib/mock";
 
 const confTone: Record<string, Tone> = { high: "success", medium: "warning", low: "error" };
@@ -9,8 +10,31 @@ const statusTone: Record<string, Tone> = { ready: "success", review: "warning", 
 const statusLabel: Record<string, string> = { ready: "Ready", review: "Review needed", approved: "Approved" };
 
 export default function GradingPage() {
+  const { show } = useToast();
   const [selected, setSelected] = useState(2); // Fatima Noor flagged
   const row = GRADE_ROWS[selected];
+
+  const [overrides, setOverrides] = useState<Record<number, number>>({});
+  const [adjustOpen, setAdjustOpen] = useState(false);
+  const [scriptOpen, setScriptOpen] = useState(false);
+  const [adjustVal, setAdjustVal] = useState(0);
+  const [adjustReason, setAdjustReason] = useState("");
+
+  const shownScore = overrides[selected] ?? row.suggestion;
+  const openAdjust = () => { setAdjustVal(shownScore); setAdjustReason(""); setAdjustOpen(true); };
+  const saveAdjust = () => {
+    setOverrides((p) => ({ ...p, [selected]: Math.max(0, Math.min(100, adjustVal)) }));
+    show(`${row.student}'s score set to ${adjustVal}%`);
+    setAdjustOpen(false);
+  };
+
+  // generic rubric breakdown for the full-script view
+  const rubric = [
+    { c: "States the correct concept", max: 3, got: shownScore >= 70 ? 3 : shownScore >= 45 ? 2 : 1 },
+    { c: "Uses correct terminology", max: 2, got: shownScore >= 60 ? 2 : 1 },
+    { c: "Explanation / working shown", max: 3, got: shownScore >= 75 ? 3 : shownScore >= 50 ? 2 : 1 },
+    { c: "Reaches valid conclusion", max: 2, got: shownScore >= 65 ? 2 : shownScore >= 40 ? 1 : 0 },
+  ];
 
   return (
     <div>
@@ -116,15 +140,15 @@ export default function GradingPage() {
 
               {row.flagged > 0 ? (
                 <div className="rounded-xl border border-warning-200 bg-warning-50 p-3 dark:border-warning-500/20 dark:bg-warning-500/10">
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">System Score Suggestion</p>
-                  <p className="mt-1 text-2xl font-bold text-warning-600 dark:text-orange-400">{row.suggestion}%</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{overrides[selected] !== undefined ? "Teacher-Adjusted Score" : "System Score Suggestion"}</p>
+                  <p className="mt-1 text-2xl font-bold text-warning-600 dark:text-orange-400">{shownScore}%{overrides[selected] !== undefined && <span className="ml-2 text-xs font-normal text-gray-400 line-through">{row.suggestion}%</span>}</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400">Confidence: <span className="font-medium capitalize">{row.confidence}</span></p>
                   <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Flagged reason: {row.reason}</p>
                 </div>
               ) : (
                 <div className="rounded-xl border border-success-200 bg-success-50 p-3 dark:border-success-500/20 dark:bg-success-500/10">
-                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Auto-Scored</p>
-                  <p className="mt-1 text-2xl font-bold text-success-600 dark:text-success-500">{row.suggestion}%</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{overrides[selected] !== undefined ? "Teacher-Adjusted Score" : "Auto-Scored"}</p>
+                  <p className="mt-1 text-2xl font-bold text-success-600 dark:text-success-500">{shownScore}%{overrides[selected] !== undefined && <span className="ml-2 text-xs font-normal text-gray-400 line-through">{row.suggestion}%</span>}</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400">Confidence: <span className="font-medium capitalize">{row.confidence}</span> · no review needed</p>
                   <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{row.reason}</p>
                 </div>
@@ -133,9 +157,9 @@ export default function GradingPage() {
               <div>
                 <p className="mb-2 text-xs font-medium uppercase text-gray-400">Quick Actions</p>
                 <div className="space-y-2">
-                  <ActBtn icon="✎" label="Adjust Score" toast="Score adjustment opened" />
-                  <ActBtn icon="✓" label="Approve" primary toast="Response approved" />
-                  <ActBtn icon="↗" label="View Full Script" toast="Opening full script" />
+                  <button onClick={openAdjust} className="flex w-full items-center gap-2 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300"><span>✎</span> Adjust Score</button>
+                  <ActBtn icon="✓" label="Approve" primary toast={`${row.student}'s response approved`} />
+                  <button onClick={() => setScriptOpen(true)} className="flex w-full items-center gap-2 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300"><span>↗</span> View Full Script</button>
                 </div>
               </div>
 
@@ -148,6 +172,63 @@ export default function GradingPage() {
           </SectionCard>
         </div>
       </div>
+
+      {/* Adjust Score modal */}
+      <Modal isOpen={adjustOpen} onClose={() => setAdjustOpen(false)} className="m-4 max-w-md p-6">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">Adjust Score — {row.student}</h3>
+        <p className="mt-0.5 text-sm text-gray-400">{row.question}</p>
+        <div className="mt-5">
+          <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Score (%)</label>
+          <div className="flex items-center gap-4">
+            <input type="range" min={0} max={100} value={adjustVal} onChange={(e) => setAdjustVal(Number(e.target.value))} className="flex-1 accent-brand-500" />
+            <input type="number" min={0} max={100} value={adjustVal} onChange={(e) => setAdjustVal(Number(e.target.value))} className="w-20 rounded-lg border border-gray-200 bg-transparent px-3 py-2 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300" />
+          </div>
+          <p className="mt-1 text-xs text-gray-400">AI suggested {row.suggestion}% · {row.confidence} confidence</p>
+        </div>
+        <div className="mt-4">
+          <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-gray-400">Reason (optional)</label>
+          <textarea value={adjustReason} onChange={(e) => setAdjustReason(e.target.value)} rows={2} placeholder="e.g. Correct method, minor arithmetic slip" className="w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm text-gray-700 focus:border-brand-300 focus:outline-none dark:border-gray-700 dark:text-gray-300" />
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={() => setAdjustOpen(false)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
+          <button onClick={saveAdjust} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Save Score</button>
+        </div>
+      </Modal>
+
+      {/* Full Script modal */}
+      <Modal isOpen={scriptOpen} onClose={() => setScriptOpen(false)} className="m-4 max-w-2xl p-6">
+        <div className="flex items-center gap-2.5">
+          <Avatar name={row.student} src={row.avatar} size={36} />
+          <div><h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">{row.student} — Full Script</h3><p className="text-xs text-gray-400">Grade 7 Science · Photosynthesis · {row.question}</p></div>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div>
+            <p className="mb-1 text-xs font-medium uppercase text-gray-400">Question</p>
+            <div className="rounded-xl bg-gray-50 p-3 text-sm text-gray-700 dark:bg-white/[0.03] dark:text-gray-300">{row.question} — explain the process and why it matters for the plant.</div>
+            <p className="mb-1 mt-4 text-xs font-medium uppercase text-gray-400">Student Response</p>
+            <div className="rounded-xl bg-gray-50 p-3 text-sm text-gray-700 dark:bg-white/[0.03] dark:text-gray-300">{row.response}</div>
+          </div>
+          <div>
+            <p className="mb-1 text-xs font-medium uppercase text-gray-400">Rubric Breakdown</p>
+            <div className="space-y-2">
+              {rubric.map((r) => (
+                <div key={r.c} className="flex items-center justify-between rounded-xl border border-gray-100 p-2.5 dark:border-gray-800">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{r.c}</span>
+                  <span className={`text-sm font-semibold ${r.got === r.max ? "text-success-600" : r.got === 0 ? "text-error-500" : "text-orange-500"}`}>{r.got}/{r.max}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between rounded-xl bg-brand-25 p-3 dark:bg-brand-500/10">
+              <span className="text-sm font-medium text-gray-800 dark:text-white/90">Total</span>
+              <span className="text-lg font-bold text-brand-500">{shownScore}%</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={() => { setScriptOpen(false); openAdjust(); }} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Adjust Score</button>
+          <button onClick={() => { show(`${row.student}'s response approved`); setScriptOpen(false); }} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Approve</button>
+        </div>
+      </Modal>
     </div>
   );
 }

@@ -141,6 +141,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         title: "Intelligence",
         items: [
           { name: "Curriculum & SLOs", path: "/admin/curriculum", icon: Icons.book },
+          { name: "Micro-Lesson Plans", path: "/admin/lessons", icon: Icons.lesson },
           { name: "Board Readiness", path: "/admin/readiness", icon: Icons.target },
           { name: "Admissions", path: "/admin/admissions", icon: Icons.admissions },
           { name: "Career Intelligence", path: "/admin/career", icon: Icons.career },
@@ -192,6 +193,7 @@ export const ROLES: Record<Role, RoleConfig> = {
           { name: "My Learning", path: "/student", icon: Icons.home },
           { name: "Digital Twin", path: "/student/twin", icon: Icons.twin },
           { name: "Practice", path: "/student/practice", icon: Icons.practice },
+          { name: "Take Quiz", path: "/student/quiz", icon: Icons.assessment },
           { name: "Micro-Lessons", path: "/student/lessons", icon: Icons.lesson },
         ],
       },

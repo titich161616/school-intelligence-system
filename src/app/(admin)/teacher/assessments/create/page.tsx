@@ -51,6 +51,10 @@ export default function CreateAssessment() {
   const [difficulty, setDifficulty] = useState<DiffKey>("Balanced");
   const [duration, setDuration] = useState("25 mins");
   const [source, setSource] = useState("From book chapter");
+  const [book, setBook] = useState("Oxford New Syllabus Maths D1");
+  const [board, setBoard] = useState("Federal Board (FBISE)");
+  const [paperYear, setPaperYear] = useState("2024");
+  const [paperType, setPaperType] = useState("Paper 1 (Objective)");
   const [scheduleDate, setScheduleDate] = useState("");
   const [answerKey, setAnswerKey] = useState(true);
   const [worksheet, setWorksheet] = useState(true);
@@ -127,6 +131,26 @@ export default function CreateAssessment() {
                 <F label="Coverage"><select value={coverageIdx} onChange={(e) => setCoverageIdx(Number(e.target.value))} className={selCls}>{chapters.map((c, i) => <option key={c} value={i}>{c}</option>)}</select></F>
                 <F label="Source"><select value={source} onChange={(e) => setSource(e.target.value)} className={selCls}>{["From book chapter", "Board-exam pattern", "Past-paper style", "Custom / blank"].map((s) => <option key={s}>{s}</option>)}</select></F>
                 <F label="Duration"><select value={duration} onChange={(e) => setDuration(e.target.value)} className={selCls}>{["25 mins", "30 mins", "45 mins", "60 mins"].map((d) => <option key={d}>{d}</option>)}</select></F>
+
+                {/* Conditional source workflow */}
+                {source === "From book chapter" && (
+                  <F label="Textbook"><select value={book} onChange={(e) => setBook(e.target.value)} className={selCls}>{["Oxford New Syllabus Maths D1", "Pearson Edexcel Maths", "National Textbook (Math)", "Cambridge Primary Maths"].map((b) => <option key={b}>{b}</option>)}</select></F>
+                )}
+                {(source === "Board-exam pattern" || source === "Past-paper style") && (
+                  <F label="Board"><select value={board} onChange={(e) => setBoard(e.target.value)} className={selCls}>{["Federal Board (FBISE)", "Punjab Board", "Cambridge IGCSE", "Aga Khan Board"].map((b) => <option key={b}>{b}</option>)}</select></F>
+                )}
+                {(source === "Board-exam pattern" || source === "Past-paper style") && (
+                  <F label="Year"><select value={paperYear} onChange={(e) => setPaperYear(e.target.value)} className={selCls}>{["2024", "2023", "2022", "2021", "2020"].map((y) => <option key={y}>{y}</option>)}</select></F>
+                )}
+                {source === "Past-paper style" && (
+                  <F label="Paper"><select value={paperType} onChange={(e) => setPaperType(e.target.value)} className={selCls}>{["Paper 1 (Objective)", "Paper 2 (Subjective)", "Full Paper"].map((p) => <option key={p}>{p}</option>)}</select></F>
+                )}
+              </div>
+              <div className="mt-3 rounded-xl bg-brand-25 p-3 text-xs text-gray-500 dark:bg-brand-500/10 dark:text-gray-400">
+                {source === "From book chapter" && <>Questions will be drawn from <span className="font-medium text-gray-700 dark:text-gray-300">{book}</span>, mapped to <span className="font-medium text-gray-700 dark:text-gray-300">{coverage.replace(/^.*?—\s*/, "")}</span>.</>}
+                {source === "Board-exam pattern" && <>AI will mirror the <span className="font-medium text-gray-700 dark:text-gray-300">{board}</span> {paperYear} marking pattern and question style.</>}
+                {source === "Past-paper style" && <>Modelled on <span className="font-medium text-gray-700 dark:text-gray-300">{board}</span> {paperYear} · {paperType}.</>}
+                {source === "Custom / blank" && <>Start from a blank blueprint and add your own questions in the next step.</>}
               </div>
               <div className="mt-4">
                 <p className="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">Difficulty Mix</p>
@@ -143,6 +167,9 @@ export default function CreateAssessment() {
               <div className="space-y-3 text-sm">
                 <Row k="Subject" v={cls.subject} />
                 <Row k="Source" v={source} />
+                {source === "From book chapter" && <Row k="Textbook" v={book} />}
+                {(source === "Board-exam pattern" || source === "Past-paper style") && <Row k="Board" v={`${board} · ${paperYear}`} />}
+                {source === "Past-paper style" && <Row k="Paper" v={paperType} />}
                 <Row k="Coverage" v={coverage} />
                 <Row k="Questions" v={`${questions.length}`} />
                 <Row k="Total marks" v={`${totalMarks}`} />
