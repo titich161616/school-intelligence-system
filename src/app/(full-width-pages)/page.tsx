@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 /* Royalty-free imagery (Unsplash License — free for commercial use).
    Swap any URL here to change the landing photos. */
 const PHOTOS = {
-  main: "https://images.unsplash.com/photo-1573165407933-1f603352b998?auto=format&fit=crop&w=1200&q=70",
-  a: "https://images.unsplash.com/photo-1565598611425-45b0878bdd0b?auto=format&fit=crop&w=800&q=70",
-  b: "https://images.unsplash.com/photo-1571868200845-4fe0659ffd61?auto=format&fit=crop&w=800&q=70",
+  main: "https://images.unsplash.com/photo-1571826867433-29518cc0b091?auto=format&fit=crop&w=1200&q=70",
+  a: "https://images.unsplash.com/photo-1568319552388-8795606b75d6?auto=format&fit=crop&w=800&q=70",
+  b: "https://images.unsplash.com/photo-1612299273045-362a39972259?auto=format&fit=crop&w=800&q=70",
 };
 
 /* ---- small inline icon helper ---- */
@@ -254,9 +254,9 @@ export default function Landing() {
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <img src={PHOTOS.main} alt="Educators collaborating on a laptop using the platform" loading="lazy" className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
-            <img src={PHOTOS.a} alt="Students working together on laptops" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
-            <img src={PHOTOS.b} alt="A teacher and student reviewing work on a laptop" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <img src={PHOTOS.main} alt="A young man smiling while using the platform on a laptop" loading="lazy" className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
+            <img src={PHOTOS.a} alt="A student working on a laptop" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <img src={PHOTOS.b} alt="A teacher reviewing work on a laptop" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>
