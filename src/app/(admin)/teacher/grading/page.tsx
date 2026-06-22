@@ -15,6 +15,7 @@ export default function GradingPage() {
   const row = GRADE_ROWS[selected];
 
   const [overrides, setOverrides] = useState<Record<number, number>>({});
+  const [overrideLog, setOverrideLog] = useState<{ student: string; from: number; to: number; reason: string }[]>([]);
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [scriptOpen, setScriptOpen] = useState(false);
   const [releaseOpen, setReleaseOpen] = useState(false);
@@ -26,8 +27,10 @@ export default function GradingPage() {
   const shownScore = overrides[selected] ?? row.suggestion;
   const openAdjust = () => { setAdjustVal(shownScore); setAdjustReason(""); setAdjustOpen(true); };
   const saveAdjust = () => {
-    setOverrides((p) => ({ ...p, [selected]: Math.max(0, Math.min(100, adjustVal)) }));
-    show(`${row.student}'s score set to ${adjustVal}%`);
+    const v = Math.max(0, Math.min(100, adjustVal));
+    setOverrides((p) => ({ ...p, [selected]: v }));
+    setOverrideLog((l) => [{ student: row.student, from: row.suggestion, to: v, reason: adjustReason || "No reason given" }, ...l]);
+    show(`${row.student}'s score set to ${v}%`);
     setAdjustOpen(false);
   };
 
@@ -165,6 +168,20 @@ export default function GradingPage() {
                   <button onClick={() => setScriptOpen(true)} className="flex w-full items-center gap-2 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300"><span>↗</span> View Full Script</button>
                 </div>
               </div>
+
+              {overrideLog.length > 0 && (
+                <div>
+                  <p className="mb-2 text-xs font-medium uppercase text-gray-400">Override history</p>
+                  <div className="space-y-1.5">
+                    {overrideLog.slice(0, 4).map((o, i) => (
+                      <div key={i} className="rounded-lg border border-gray-100 px-3 py-2 text-xs dark:border-gray-800">
+                        <p className="text-gray-700 dark:text-gray-300"><span className="font-medium">{o.student}</span>: {o.from}% → <span className="font-semibold text-brand-500">{o.to}%</span></p>
+                        <p className="text-gray-400">{o.reason}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-center justify-between border-t border-gray-100 pt-3 text-xs text-gray-400 dark:border-gray-800">
                 <button onClick={() => setSelected((s) => Math.max(0, s - 1))} className="hover:text-gray-600 dark:hover:text-gray-300">← Previous</button>

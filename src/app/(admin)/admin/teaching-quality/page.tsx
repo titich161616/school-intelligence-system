@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, SectionCard, ProgressBar, Avatar, Pill, Tone } from "@/components/school/ui";
 import { Sparkline, ScatterPlot } from "@/components/school/charts";
+import ObservationForm from "@/components/school/ObservationForm";
 import {
   TQ_KPIS, TEACHER_QUALITY, COVERAGE_OUTCOME, KEY_RISKS, SLO_MATRIX,
   TQ_COMPONENTS, TQ_OVERALL, COORD_ACTIONS, TQ_OBSERVATIONS, teacherSlug,
@@ -157,7 +158,7 @@ export default function TeachingQualityPage() {
             </div>
           </SectionCard>
 
-          <SectionCard title="Recent Observations" className="mt-6">
+          <SectionCard title="Recent Observations" className="mt-6" action={<ObservationForm />}>
             <div className="space-y-3">
               {TQ_OBSERVATIONS.map((o) => (
                 <div key={o.text} className="flex items-start justify-between gap-3">

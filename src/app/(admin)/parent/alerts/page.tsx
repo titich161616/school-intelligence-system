@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader, SectionCard, Tone } from "@/components/school/ui";
+import { PageHeader, SectionCard } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
+import ParentAlertsFeed from "@/components/school/ParentAlertsFeed";
 
 export const metadata: Metadata = { title: "Updates | School Intelligence System" };
-
-const alerts = [
-  { icon: "📊", title: "Weekly progress summary", body: "Math homework is due tomorrow — Fractions worksheet.", when: "2h ago", tone: "brand" as Tone },
-  { icon: "⭐", title: "Quiz result available", body: "Math Quiz — Fractions · Score 74%.", when: "6h ago", tone: "purple" as Tone },
-  { icon: "💬", title: "Teacher note from Ms. Ayesha", body: "“Ayesha shows great curiosity in class discussions and is always eager to learn. Keep up the excellent work!”", when: "1d ago", tone: "success" as Tone },
-  { icon: "📝", title: "Homework missing", body: "Decimals worksheet (page 24) was not submitted on time.", when: "3 days ago", tone: "warning" as Tone },
-  { icon: "📅", title: "Upcoming event", body: "Science Fair on Friday, 24 May.", when: "2 days ago", tone: "brand" as Tone },
-];
 
 const support = [
   { icon: "📄", title: "Revise page 24 worksheet", body: "Review the worksheet from today's lesson together." },
@@ -38,24 +31,7 @@ export default function ParentAlertsPage() {
 
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-7">
-          <SectionCard title="Recent Updates">
-            <div className="space-y-2">
-              {alerts.map((a) => (
-                <div key={a.title} className="flex items-start gap-4 rounded-xl border border-gray-100 p-4 dark:border-gray-800">
-                  <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-lg ${
-                    a.tone === "error" ? "bg-error-50" : a.tone === "success" ? "bg-success-50" : a.tone === "warning" ? "bg-warning-50" : a.tone === "purple" ? "bg-purple-100" : "bg-brand-50"
-                  }`}>{a.icon}</span>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <p className="font-medium text-gray-800 dark:text-white/90">{a.title}</p>
-                      <span className="shrink-0 text-xs text-gray-400">{a.when}</span>
-                    </div>
-                    <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{a.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </SectionCard>
+          <ParentAlertsFeed />
         </div>
 
         {/* Home Support Suggestions */}

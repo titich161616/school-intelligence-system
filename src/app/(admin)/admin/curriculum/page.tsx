@@ -17,6 +17,7 @@ export default function CurriculumPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Curriculum & Books");
   const [addOpen, setAddOpen] = useState(false);
   const [unitsBook, setUnitsBook] = useState<(typeof CURRICULUM)[number] | null>(null);
+  const [slo, setSlo] = useState<(typeof SLO_GOALS)[number] | null>(null);
   const [approvedBooks, setApprovedBooks] = useState<Set<string>>(new Set(CURRICULUM.filter((c) => c.approved).map((c) => c.book)));
   const [approvedContent, setApprovedContent] = useState<Set<string>>(new Set(CONTENT_BANK.filter((c) => c.status === "approved").map((c) => c.title)));
 
@@ -85,8 +86,8 @@ export default function CurriculumPage() {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {SLO_GOALS.map((s) => (
-                  <tr key={s.code}>
-                    <td className="px-4 py-3.5 font-medium text-gray-800 dark:text-white/90">{s.code}</td>
+                  <tr key={s.code} onClick={() => setSlo(s)} className="cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.02]">
+                    <td className="px-4 py-3.5 font-medium text-brand-500">{s.code}</td>
                     <td className="px-4 py-3.5 text-gray-700 dark:text-gray-300">{s.text}</td>
                     <td className="px-4 py-3.5 text-gray-500 dark:text-gray-400">Gr {s.grade} {s.subject}</td>
                     <td className="px-4 py-3.5">
@@ -145,6 +146,40 @@ export default function CurriculumPage() {
           <button onClick={() => setAddOpen(false)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Cancel</button>
           <button onClick={saveAdd} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Add to Curriculum</button>
         </div>
+      </Modal>
+
+      {/* SLO detail drawer */}
+      <Modal isOpen={!!slo} onClose={() => setSlo(null)} className="m-4 max-w-lg p-6">
+        {slo && (
+          <>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium uppercase text-gray-400">{slo.code} · Gr {slo.grade} {slo.subject}</p>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">{slo.text}</h3>
+              </div>
+              {slo.mastery === 0 ? <Pill tone="light">Not started</Pill> : <Pill tone={slo.mastery >= 75 ? "success" : slo.mastery >= 55 ? "warning" : "error"}>{slo.mastery}% mastery</Pill>}
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-gray-800 dark:text-white/90">3</p><p className="text-xs text-gray-400">Lessons</p></div>
+              <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-gray-800 dark:text-white/90">5</p><p className="text-xs text-gray-400">Assessments</p></div>
+              <div className="rounded-xl border border-gray-100 p-3 text-center dark:border-gray-800"><p className="text-lg font-bold text-error-500">{slo.mastery === 0 ? "—" : Math.round((100 - slo.mastery) / 4)}</p><p className="text-xs text-gray-400">Weak students</p></div>
+            </div>
+
+            <p className="mb-2 mt-4 text-xs font-medium uppercase text-gray-400">Linked content</p>
+            <div className="space-y-1.5">
+              {[`${slo.text} — micro-lesson`, `${slo.subject} practice set`, `Chapter quiz mapped to ${slo.code}`].map((x) => (
+                <div key={x} className="flex items-center justify-between rounded-lg border border-gray-100 px-3 py-2 text-sm dark:border-gray-800">
+                  <span className="text-gray-700 dark:text-gray-300">{x}</span><span className="text-xs text-brand-500">Mapped ✓</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 flex justify-end gap-2">
+              <button onClick={() => setSlo(null)} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Close</button>
+              <ActionButton toast={`Practice assigned for ${slo.code}`} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Assign practice</ActionButton>
+            </div>
+          </>
+        )}
       </Modal>
 
       {/* View units modal */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader, MetricCard, SectionCard, Donut, Pill } from "@/components/school/ui";
 import { LineTrend, DonutChart } from "@/components/school/charts";
 import ReadinessClusters from "@/components/school/ReadinessClusters";
+import ReadinessActionQueue from "@/components/school/ReadinessActionQueue";
 import { GRADE_DISTRIBUTION, MOCK_EXAMS } from "@/lib/mock";
 
 export const metadata: Metadata = { title: "Board Readiness Engine | School Intelligence System" };
@@ -68,6 +69,10 @@ export default function ReadinessPage() {
               ))}
             </div>
           </SectionCard>
+        </div>
+
+        <div className="col-span-12">
+          <ReadinessActionQueue />
         </div>
       </div>
     </div>
