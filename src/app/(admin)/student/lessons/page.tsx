@@ -29,14 +29,14 @@ export default function LessonsPage() {
           <SectionCard title="My Pathways">
             <div className="space-y-3">
               {pathways.map((p) => (
-                <div key={p.title} className="rounded-xl border border-gray-100 p-4 dark:border-gray-800">
+                <Link key={p.title} href={`/student/lessons/${p.title.toLowerCase().replace(/\s+/g, "-")}`} className="block rounded-xl border border-gray-100 p-4 transition hover:border-brand-300 dark:border-gray-800 dark:hover:border-brand-500/40">
                   <div className="mb-2 flex items-center justify-between">
                     <p className="font-medium text-gray-800 dark:text-white/90">{p.title}</p>
                     <Pill tone={p.tone as never}>{p.topic}</Pill>
                   </div>
                   <ProgressBar value={(p.done / p.steps) * 100} tone={p.tone as never} />
                   <p className="mt-1.5 text-xs text-gray-400">{p.done} of {p.steps} steps completed</p>
-                </div>
+                </Link>
               ))}
             </div>
           </SectionCard>

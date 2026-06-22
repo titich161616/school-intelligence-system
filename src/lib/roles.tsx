@@ -75,6 +75,8 @@ const Icons = {
   branches: I(<><rect x="3" y="11" width="18" height="10" rx="1.5" /><path d="M7 11V7h10v4M12 7V4M9 16h6" /></>),
   finance: I(<><path d="M3 3v18h18" /><path d="m7 14 3-3 3 2 4-6" /><circle cx="20" cy="7" r="1" /></>),
   operations: I(<><path d="M3 12h4l2 5 4-10 2 5h6" /><circle cx="12" cy="12" r="9" /></>),
+  book: I(<><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z" /><path d="M18 3v16M8 7h6M8 11h6" /></>),
+  target: I(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></>),
 };
 
 /* ---- Role definitions --------------------------------------------- */
@@ -102,6 +104,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         title: "Plan & Teach",
         items: [
           { name: "AI Planner", path: "/teacher/planner", icon: Icons.planner },
+          { name: "Weekly Quiz", path: "/teacher/quizzes/weekly", icon: Icons.assessment },
           { name: "Lesson Support", path: "/teacher/lesson-support", icon: Icons.lesson },
           { name: "Observations", path: "/teacher/observations", icon: Icons.observe },
         ],
@@ -137,6 +140,8 @@ export const ROLES: Record<Role, RoleConfig> = {
       {
         title: "Intelligence",
         items: [
+          { name: "Curriculum & SLOs", path: "/admin/curriculum", icon: Icons.book },
+          { name: "Board Readiness", path: "/admin/readiness", icon: Icons.target },
           { name: "Admissions", path: "/admin/admissions", icon: Icons.admissions },
           { name: "Career Intelligence", path: "/admin/career", icon: Icons.career },
           { name: "Students", path: "/admin/students", icon: Icons.students },
@@ -194,6 +199,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         title: "Grow",
         items: [
           { name: "AI Tutor", path: "/student/tutor", icon: Icons.tutor },
+          { name: "Diagnostic", path: "/student/diagnostic", icon: Icons.target },
           { name: "My Wellbeing", path: "/student/wellbeing", icon: Icons.wellbeing },
           { name: "Career", path: "/student/career", icon: Icons.career },
           { name: "Messages", path: "/student/messages", icon: Icons.messages },

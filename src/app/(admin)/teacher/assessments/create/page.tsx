@@ -50,6 +50,7 @@ export default function CreateAssessment() {
   const [coverageIdx, setCoverageIdx] = useState(0);
   const [difficulty, setDifficulty] = useState<DiffKey>("Balanced");
   const [duration, setDuration] = useState("25 mins");
+  const [source, setSource] = useState("From book chapter");
   const [scheduleDate, setScheduleDate] = useState("");
   const [answerKey, setAnswerKey] = useState(true);
   const [worksheet, setWorksheet] = useState(true);
@@ -124,6 +125,7 @@ export default function CreateAssessment() {
                 <F label="Class"><select value={classIdx} onChange={(e) => changeClass(Number(e.target.value))} className={selCls}>{ASSESSMENT_CLASSES.map((c, i) => <option key={c.id} value={i}>{c.label}</option>)}</select></F>
                 <F label="Assessment Type"><select value={type} onChange={(e) => setType(e.target.value)} className={selCls}>{ASSESSMENT_TYPES.map((t) => <option key={t}>{t}</option>)}</select></F>
                 <F label="Coverage"><select value={coverageIdx} onChange={(e) => setCoverageIdx(Number(e.target.value))} className={selCls}>{chapters.map((c, i) => <option key={c} value={i}>{c}</option>)}</select></F>
+                <F label="Source"><select value={source} onChange={(e) => setSource(e.target.value)} className={selCls}>{["From book chapter", "Board-exam pattern", "Past-paper style", "Custom / blank"].map((s) => <option key={s}>{s}</option>)}</select></F>
                 <F label="Duration"><select value={duration} onChange={(e) => setDuration(e.target.value)} className={selCls}>{["25 mins", "30 mins", "45 mins", "60 mins"].map((d) => <option key={d}>{d}</option>)}</select></F>
               </div>
               <div className="mt-4">
@@ -140,6 +142,7 @@ export default function CreateAssessment() {
             <SectionCard title="What AI will generate">
               <div className="space-y-3 text-sm">
                 <Row k="Subject" v={cls.subject} />
+                <Row k="Source" v={source} />
                 <Row k="Coverage" v={coverage} />
                 <Row k="Questions" v={`${questions.length}`} />
                 <Row k="Total marks" v={`${totalMarks}`} />

@@ -86,6 +86,62 @@ export default function TeachingQualityPage() {
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Ms. Lena (English) is behind on coverage (61%) with slower grading turnaround. Recommend coaching and a revised pacing plan.</p>
           </div>
         </div>
+
+        {/* Deep-dive: component scores */}
+        <div className="col-span-12 xl:col-span-5">
+          <SectionCard title="Quality Components (school avg)">
+            <div className="space-y-4">
+              {[["Coverage adherence", 79], ["Grading turnaround", 84], ["Assessment quality", 74], ["Engagement", 81], ["Parent feedback", 88]].map(([l, v]) => (
+                <div key={l as string}>
+                  <div className="mb-1 flex justify-between text-sm"><span className="text-gray-600 dark:text-gray-300">{l}</span><span className="text-gray-500">{v}%</span></div>
+                  <ProgressBar value={v as number} tone={(v as number) >= 80 ? "success" : (v as number) >= 70 ? "brand" : "warning"} />
+                </div>
+              ))}
+            </div>
+          </SectionCard>
+        </div>
+
+        {/* Coverage × Outcomes matrix */}
+        <div className="col-span-12 xl:col-span-7">
+          <SectionCard title="Coverage × Outcomes Matrix">
+            <p className="mb-3 text-xs text-gray-400">Where coverage is high but outcomes lag, teaching quality needs attention.</p>
+            <div className="space-y-2">
+              {[
+                { subject: "Mathematics", coverage: 88, outcome: 76 },
+                { subject: "Science", coverage: 74, outcome: 72 },
+                { subject: "English", coverage: 61, outcome: 68 },
+                { subject: "Social Studies", coverage: 92, outcome: 81 },
+              ].map((r) => {
+                const gap = r.coverage - r.outcome;
+                return (
+                  <div key={r.subject} className="flex items-center gap-4 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+                    <span className="w-32 shrink-0 text-sm font-medium text-gray-800 dark:text-white/90">{r.subject}</span>
+                    <span className="flex-1 text-xs text-gray-400">Coverage {r.coverage}% · Outcomes {r.outcome}%</span>
+                    <Pill tone={gap > 12 ? "error" : gap > 6 ? "warning" : "success"}>{gap > 12 ? "Outcome gap" : gap > 6 ? "Watch" : "Aligned"}</Pill>
+                  </div>
+                );
+              })}
+            </div>
+          </SectionCard>
+        </div>
+
+        {/* Coordinator recommended actions */}
+        <div className="col-span-12">
+          <SectionCard title="Coordinator — Recommended Actions">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["🎓", "Coach Ms. Lena on pacing; co-plan the next English unit."],
+                ["📝", "Run an assessment-design workshop (school assessment quality 74%)."],
+                ["👀", "Schedule peer observations for Math & Science this fortnight."],
+                ["📈", "Share Mr. Omar's engagement practices in the next staff meeting."],
+              ].map(([i, t]) => (
+                <div key={t} className="flex items-start gap-3 rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+                  <span>{i}</span><span className="text-sm text-gray-700 dark:text-gray-300">{t}</span>
+                </div>
+              ))}
+            </div>
+          </SectionCard>
+        </div>
       </div>
     </div>
   );

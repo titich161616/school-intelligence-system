@@ -38,6 +38,7 @@ export default function InterventionsPage() {
                 <th className="px-4 py-3 text-left font-medium">Recommended Action</th>
                 <th className="px-4 py-3 text-left font-medium">Owner</th>
                 <th className="px-4 py-3 text-left font-medium">Status</th>
+                <th className="px-4 py-3"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -54,6 +55,7 @@ export default function InterventionsPage() {
                   <td className="px-4 py-3.5 text-gray-600 dark:text-gray-300">{it.action}</td>
                   <td className="px-4 py-3.5 text-gray-600 dark:text-gray-300">{it.owner}</td>
                   <td className="px-4 py-3.5"><Pill tone={statusTone[it.status]}>{it.status}</Pill></td>
+                  <td className="px-4 py-3.5 text-right"><Link href={`/admin/interventions/${it.student.toLowerCase().replace(/\s+/g, "-")}`} className="text-sm font-medium text-brand-500 hover:text-brand-600">Case →</Link></td>
                 </tr>
               ))}
             </tbody>

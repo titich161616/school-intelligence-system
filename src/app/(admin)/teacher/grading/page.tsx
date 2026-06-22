@@ -23,6 +23,35 @@ export default function GradingPage() {
         <MetricCard tone="purple" label="Average Score" value="76%" sub="Class average" />
       </div>
 
+      <SectionCard title="AI Grading Pipeline" className="mb-6" action={<span className="text-xs text-gray-400">High-stakes grading stays teacher-approved</span>}>
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { t: "Answer Extraction", d: "Read & map answers", done: true },
+            { t: "Question Routing", d: "Send to rubric", done: true },
+            { t: "Scoring", d: "Apply rubric", done: true },
+            { t: "Confidence / Risk", d: "Flag low confidence", active: true },
+            { t: "Teacher Review", d: "Approve / override", active: false },
+            { t: "Approved Score", d: "Saved to twin", active: false },
+          ].map((s, i, arr) => (
+            <div key={s.t} className="flex items-center">
+              <div className={`rounded-xl border px-3 py-2 ${s.done ? "border-success-200 bg-success-50 dark:border-success-500/20 dark:bg-success-500/10" : s.active ? "border-brand-300 bg-brand-25 dark:border-brand-500/40 dark:bg-brand-500/10" : "border-gray-100 dark:border-gray-800"}`}>
+                <p className="flex items-center gap-1.5 text-xs font-medium text-gray-800 dark:text-white/90">
+                  <span className={`flex size-4 items-center justify-center rounded-full text-[9px] ${s.done ? "bg-success-500 text-white" : s.active ? "bg-brand-500 text-white" : "bg-gray-200 text-gray-500 dark:bg-gray-700"}`}>{s.done ? "✓" : i + 1}</span>
+                  {s.t}
+                </p>
+                <p className="mt-0.5 text-[11px] text-gray-400">{s.d}</p>
+              </div>
+              {i < arr.length - 1 && <span className="mx-1 text-gray-300 dark:text-gray-600">→</span>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-4 text-xs text-gray-500 dark:text-gray-400">
+          <span>Auto-scored: <span className="font-medium text-success-600">18</span></span>
+          <span>Routed to rubric: <span className="font-medium text-gray-700 dark:text-gray-300">24</span></span>
+          <span>Low-confidence (needs review): <span className="font-medium text-warning-600">6</span></span>
+        </div>
+      </SectionCard>
+
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-8">
           <SectionCard title="Student Results" action={<span className="text-xs text-gray-400">Showing 1–7 of 24</span>}>

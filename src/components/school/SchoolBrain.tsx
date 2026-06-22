@@ -1,14 +1,23 @@
 "use client";
 import { useState } from "react";
 import { SectionCard, Pill } from "@/components/school/ui";
+import { useToast } from "@/components/school/Toast";
 import { AI_SUGGESTED_QUESTIONS } from "@/lib/mock";
 
-type Msg = { role: "user" | "ai"; text: string };
+type Msg = { role: "user" | "ai"; text: string; evidence?: { label: string; value: string }[]; actions?: string[] };
 
 const ANSWER =
   "Based on this week's signals: Grade 8 is the most at-risk cohort (readiness 66%, coverage behind by 2 topics). Fractions and Word Problems are the weakest areas school-wide. I'd prioritise reteaching in Grade 8 Math and assigning micro-lesson pathways to the 124 flagged students.";
+const EVIDENCE = [
+  { label: "Grade 8 readiness", value: "66%" },
+  { label: "Coverage gap", value: "2 topics" },
+  { label: "Flagged students", value: "124" },
+  { label: "Weakest SLO", value: "Fractions 48%" },
+];
+const ACTIONS = ["Create Grade 8 intervention", "Assign micro-lessons", "Notify Grade 8 teachers"];
 
 export default function SchoolBrain() {
+  const { show } = useToast();
   const [messages, setMessages] = useState<Msg[]>([
     { role: "ai", text: "Hello! I'm your School Intelligence Brain. Ask me anything about coverage, readiness, risk, wellbeing or teaching quality across the school." },
   ]);
@@ -16,7 +25,7 @@ export default function SchoolBrain() {
 
   const send = (text: string) => {
     if (!text.trim()) return;
-    setMessages((m) => [...m, { role: "user", text }, { role: "ai", text: ANSWER }]);
+    setMessages((m) => [...m, { role: "user", text }, { role: "ai", text: ANSWER, evidence: EVIDENCE, actions: ACTIONS }]);
     setInput("");
   };
 
@@ -39,9 +48,34 @@ export default function SchoolBrain() {
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
-                    m.role === "user" ? "bg-brand-500 text-white" : "border border-gray-100 bg-gray-50 text-gray-700 dark:border-gray-800 dark:bg-white/[0.03] dark:text-gray-300"
-                  }`}>{m.text}</div>
+                  {m.role === "user" ? (
+                    <div className="max-w-[80%] rounded-2xl bg-brand-500 px-4 py-3 text-sm text-white">{m.text}</div>
+                  ) : (
+                    <div className="max-w-[85%] space-y-3">
+                      <div className="rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-700 dark:border-gray-800 dark:bg-white/[0.03] dark:text-gray-300">{m.text}</div>
+                      {m.evidence && (
+                        <div className="rounded-xl border border-gray-100 p-3 dark:border-gray-800">
+                          <p className="mb-2 text-xs font-medium uppercase text-gray-400">Evidence</p>
+                          <div className="grid grid-cols-2 gap-2">
+                            {m.evidence.map((e) => (
+                              <div key={e.label} className="rounded-lg bg-gray-50 px-2.5 py-1.5 dark:bg-white/[0.03]">
+                                <p className="text-[11px] text-gray-400">{e.label}</p>
+                                <p className="text-sm font-semibold text-gray-800 dark:text-white/90">{e.value}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {m.actions && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          {m.actions.map((a) => (
+                            <button key={a} onClick={() => show(`${a} ✓`)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-medium text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:text-brand-400 dark:hover:bg-brand-500/10">{a}</button>
+                          ))}
+                          <button onClick={() => show("Report exported")} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400">↗ Export</button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

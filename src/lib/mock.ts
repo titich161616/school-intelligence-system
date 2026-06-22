@@ -178,6 +178,90 @@ export const GRADE_PERF = [
   { grade: "Grade 10", coverage: 75, mastery: 73, readiness: 70 },
 ];
 
+/* ===== Deck-completeness modules ===== */
+
+/* ---- Curriculum, Books & SLOs (Foundation) ---- */
+export const CURRICULUM = [
+  { subject: "Mathematics", grade: "6", book: "Oxford New Syllabus Maths 6", units: 10, approved: true },
+  { subject: "Science", grade: "7", book: "Cambridge Lower Secondary Science 7", units: 9, approved: true },
+  { subject: "English", grade: "8", book: "Oxford English Course Book 8", units: 8, approved: false },
+];
+export const SLO_GOALS = [
+  { code: "M6.1", text: "Compare and order fractions and decimals", subject: "Math", grade: "6", mastery: 68 },
+  { code: "M6.2", text: "Add and subtract fractions with unlike denominators", subject: "Math", grade: "6", mastery: 54 },
+  { code: "M6.3", text: "Solve ratio and proportion problems", subject: "Math", grade: "6", mastery: 0 },
+  { code: "S7.1", text: "Explain the process of photosynthesis", subject: "Science", grade: "7", mastery: 76 },
+  { code: "E8.1", text: "Identify main idea and supporting detail", subject: "English", grade: "8", mastery: 69 },
+];
+export const CONTENT_BANK = [
+  { title: "Fractions — Lesson Guide", type: "Lesson Guide", subject: "Math 6", status: "approved", owner: "Ms. Ayesha" },
+  { title: "Fractions — Practice Worksheet", type: "Worksheet", subject: "Math 6", status: "approved", owner: "Ms. Ayesha" },
+  { title: "Chapter Quiz Rubric — Fractions", type: "Rubric", subject: "Math 6", status: "pending", owner: "Ms. Ayesha" },
+  { title: "Photosynthesis — Revision Sheet", type: "Revision Sheet", subject: "Science 7", status: "approved", owner: "Mr. Idris" },
+  { title: "Reading Comprehension Rubric — Unit 3", type: "Rubric", subject: "English 8", status: "pending", owner: "Ms. Lena" },
+  { title: "Ratio & Proportion — Question Bank", type: "Question Bank", subject: "Math 6", status: "draft", owner: "Ms. Priya" },
+];
+
+/* ---- Board Readiness Engine ---- */
+export const GRADE_DISTRIBUTION = [
+  { band: "A* / A", pct: 28 },
+  { band: "B", pct: 34 },
+  { band: "C", pct: 22 },
+  { band: "D", pct: 11 },
+  { band: "E / U", pct: 5 },
+];
+export const MOCK_EXAMS = [
+  { name: "Mock 1", date: "Mar 2026", avg: 66, readiness: 64 },
+  { name: "Mock 2", date: "Apr 2026", avg: 70, readiness: 69 },
+  { name: "Mock 3", date: "May 2026", avg: 73, readiness: 73 },
+];
+export const WEAK_SLO_CLUSTERS = [
+  { cluster: "Fractions & ratios", slos: 4, students: 38, avg: 51 },
+  { cluster: "Algebraic manipulation", slos: 3, students: 29, avg: 58 },
+  { cluster: "Data interpretation", slos: 2, students: 22, avg: 62 },
+  { cluster: "Reading inference", slos: 3, students: 41, avg: 60 },
+];
+
+/* ---- Weekly quiz workflow ---- */
+export const WEEKLY_QUIZ = {
+  basedOn: "This week's coverage — Fractions & Decimals (Grade 6 Math)",
+  questions: 6,
+  marks: 12,
+  difficulty: "Balanced",
+  topics: ["Comparing fractions", "Equivalent fractions", "Fraction ↔ decimal"],
+};
+
+/* ---- Baseline diagnostic / tutoring track ---- */
+export const DIAGNOSTIC = {
+  level: "Developing",
+  score: 58,
+  strengths: ["Whole numbers", "Basic geometry"],
+  gaps: ["Fractions", "Decimals", "Word problems"],
+  track: "Foundations → Fractions pathway",
+  steps: [
+    { name: "Baseline diagnostic", status: "done" },
+    { name: "Level placement: Developing", status: "done" },
+    { name: "Assign Fractions micro-lessons", status: "active" },
+    { name: "Re-assess in 2 weeks", status: "todo" },
+  ],
+};
+
+/* ---- Intervention case detail ---- */
+export const INTERVENTION_CASE = {
+  evidence: [
+    { label: "Fractions quiz", value: "48%", note: "Below 50% threshold" },
+    { label: "Attendance", value: "82%", note: "Down 6% this month" },
+    { label: "Homework", value: "61%", note: "3 missed submissions" },
+  ],
+  tasks: [
+    { task: "Assign Fractions micro-lesson pathway", owner: "Ms. Ayesha", status: "Done" },
+    { task: "Small-group remediation (Tue/Thu)", owner: "Ms. Ayesha", status: "In progress" },
+    { task: "Parent call — home support plan", owner: "Mr. Idris", status: "Open" },
+  ],
+  progress: [52, 53, 51, 54, 57, 60],
+  impact: { before: 48, after: 60, attendance: "+8%" },
+};
+
 /* ---- Canonical teachers (for Teacher 360 profiles) ---- */
 export type TeacherProfile = {
   id: string; name: string; subject: string;

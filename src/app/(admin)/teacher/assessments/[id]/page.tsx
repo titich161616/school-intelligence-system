@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill, Tone } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
+import DeliveryActions from "@/components/school/DeliveryActions";
 import { useAssessments } from "@/components/school/AssessmentsStore";
 import { STUDENTS } from "@/lib/mock";
 
@@ -138,10 +139,7 @@ export default function AssessmentDetail() {
                 </div>
               ))}
             </dl>
-            <div className="mt-4 space-y-2">
-              <ActionButton toast="Upload dialog opened" tone="info" className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Upload Scanned Sheets</ActionButton>
-              <ActionButton toast="Manual results entry opened" tone="info" className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Enter Results</ActionButton>
-            </div>
+            <DeliveryActions marks={a.marks} />
           </SectionCard>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Pill } from "@/components/school/ui";
+import ParentSummary from "@/components/school/ParentSummary";
 import { LineTrend, MasteryHeatmap } from "@/components/school/charts";
 import { HEATMAP_ROWS, SYLLABUS } from "@/lib/mock";
 
@@ -19,6 +20,7 @@ export default function ParentDashboard() {
         title="Ayesha's Learning Overview"
         subtitle="Grade 6 · Section B · A clear, friendly view of your child's progress."
         badge={<Pill tone="success">Improving</Pill>}
+        actions={<ParentSummary />}
       />
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
