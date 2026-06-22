@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 /* Royalty-free imagery (Unsplash License — free for commercial use).
    Swap any URL here to change the landing photos. */
 const PHOTOS = {
-  classroom: "https://images.unsplash.com/photo-1758270704524-596810e891b5?auto=format&fit=crop&w=1200&q=70",
-  indianClass: "https://images.unsplash.com/photo-1709290749293-c6152a187b14?auto=format&fit=crop&w=800&q=70",
-  group: "https://images.unsplash.com/photo-1777289048389-4c763fd65864?auto=format&fit=crop&w=800&q=70",
+  main: "https://images.unsplash.com/photo-1573165407933-1f603352b998?auto=format&fit=crop&w=1200&q=70",
+  a: "https://images.unsplash.com/photo-1565598611425-45b0878bdd0b?auto=format&fit=crop&w=800&q=70",
+  b: "https://images.unsplash.com/photo-1571868200845-4fe0659ffd61?auto=format&fit=crop&w=800&q=70",
 };
 
 /* ---- small inline icon helper ---- */
@@ -234,17 +234,17 @@ export default function Landing() {
       <section className="mx-auto max-w-7xl px-5 py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand-500">Built for the region</p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Made for classrooms across the Middle East &amp; South Asia</h2>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-500">Modern & connected</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">A tech-forward platform teachers and students actually use</h2>
             <p className="mt-4 text-lg text-gray-500 dark:text-gray-400">
-              From Riyadh to Karachi to Mumbai — designed for how real schools teach. Multilingual-ready, aligned to regional curricula and exam boards, and built to keep teachers, parents and leadership on the same page.
+              Teachers plan, assess and grade on their devices; students learn and practice online; leadership sees it all in real time. Built for forward-looking schools across the Middle East &amp; South Asia — multilingual-ready and aligned to regional curricula.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Arabic & RTL-ready interface",
-                "Aligned to regional curricula and board-exam readiness",
-                "Parent communication in local languages",
-                "Works smoothly on low-bandwidth connections",
+                "Works on laptops, tablets and low-bandwidth connections",
+                "Arabic & RTL-ready, aligned to regional curricula & exam boards",
+                "Real-time data from everyday classroom activity",
+                "One platform for teachers, parents and leadership",
               ].map((x) => (
                 <li key={x} className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                   <span className="flex size-6 items-center justify-center rounded-full bg-success-50 text-sm text-success-600 dark:bg-success-500/15">✓</span>
@@ -254,9 +254,9 @@ export default function Landing() {
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <img src={PHOTOS.classroom} alt="Students learning together in a bright classroom" loading="lazy" className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
-            <img src={PHOTOS.indianClass} alt="A full classroom of students at their desks" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
-            <img src={PHOTOS.group} alt="A group of educators together" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <img src={PHOTOS.main} alt="Educators collaborating on a laptop using the platform" loading="lazy" className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
+            <img src={PHOTOS.a} alt="Students working together on laptops" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <img src={PHOTOS.b} alt="A teacher and student reviewing work on a laptop" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>
