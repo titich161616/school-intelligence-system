@@ -178,6 +178,21 @@ export const GRADE_PERF = [
   { grade: "Grade 10", coverage: 75, mastery: 73, readiness: 70 },
 ];
 
+/* ---- Canonical teachers (for Teacher 360 profiles) ---- */
+export type TeacherProfile = {
+  id: string; name: string; subject: string;
+  quality: number; growth: number; coverage: number; turnaround: string;
+  classes: string[];
+};
+export const teacherSlug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+export const TEACHERS: TeacherProfile[] = [
+  { id: "ms-ayesha", name: "Ms. Ayesha", subject: "Mathematics", quality: 84, growth: 82, coverage: 88, turnaround: "1.2 days", classes: ["Grade 6 Math", "Grade 7 Math", "Grade 8 Math"] },
+  { id: "ms-lena", name: "Ms. Lena", subject: "English", quality: 64, growth: 63, coverage: 61, turnaround: "3.4 days", classes: ["Grade 8 English", "Grade 9 English"] },
+  { id: "mr-omar", name: "Mr. Omar", subject: "Social Studies", quality: 89, growth: 86, coverage: 92, turnaround: "0.9 days", classes: ["Grade 9 Social Studies", "Grade 10 Social Studies"] },
+  { id: "ms-priya", name: "Ms. Priya", subject: "Mathematics", quality: 78, growth: 76, coverage: 79, turnaround: "1.8 days", classes: ["Grade 6 Math (B)", "Grade 7 Math (B)"] },
+  { id: "mr-idris", name: "Mr. Idris", subject: "Science", quality: 75, growth: 74, coverage: 74, turnaround: "2.1 days", classes: ["Grade 7 Science", "Grade 8 Science"] },
+];
+
 /* ---- Daily Operations — teacher activity visibility for leadership ---- */
 export type ActivityType = "coverage" | "assessment" | "grading" | "attendance" | "observation" | "lesson" | "intervention";
 export type ActivityEvent = { id: string; teacher: string; type: ActivityType; action: string; time: string };

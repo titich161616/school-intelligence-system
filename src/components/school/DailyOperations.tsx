@@ -1,7 +1,8 @@
 "use client";
+import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill } from "@/components/school/ui";
 import { useActivity } from "@/components/school/ActivityStore";
-import { TEACHER_DAILY, ACTIVITY_ICON } from "@/lib/mock";
+import { TEACHER_DAILY, ACTIVITY_ICON, teacherSlug } from "@/lib/mock";
 
 const Check = ({ ok }: { ok: boolean }) =>
   ok ? (
@@ -10,7 +11,7 @@ const Check = ({ ok }: { ok: boolean }) =>
     <span className="inline-flex size-6 items-center justify-center rounded-full bg-error-50 text-xs text-error-600 dark:bg-error-500/15">✕</span>
   );
 
-export default function DailyOperations({ subtitle }: { subtitle: string }) {
+export default function DailyOperations({ subtitle, base }: { subtitle: string; base: string }) {
   const { items } = useActivity();
 
   const total = TEACHER_DAILY.length;
@@ -84,13 +85,13 @@ export default function DailyOperations({ subtitle }: { subtitle: string }) {
                   {TEACHER_DAILY.map((t) => (
                     <tr key={t.name} className="hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                       <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-2.5">
+                        <Link href={`${base}/teachers/${teacherSlug(t.name)}`} className="flex items-center gap-2.5 hover:text-brand-500">
                           <Avatar name={t.name} size={32} />
                           <div>
-                            <p className="font-medium text-gray-800 dark:text-white/90">{t.name}</p>
+                            <p className="font-medium text-gray-800 hover:text-brand-500 dark:text-white/90">{t.name}</p>
                             <p className="text-xs text-gray-400">{t.subject}</p>
                           </div>
-                        </div>
+                        </Link>
                       </td>
                       <td className="px-3 py-3.5 text-center"><Check ok={t.coverage} /></td>
                       <td className="px-3 py-3.5 text-center"><Check ok={t.attendance} /></td>

@@ -23,6 +23,15 @@ export default function StudentTwinView({
     { icon: "✏️", text: "Targeted practice set — 15 min/day", href: L.practice },
     { icon: "📞", text: "Share progress with parent before PTM", href: L.message },
   ];
+  const first = s.name.split(" ")[0];
+  const timeline = [
+    { icon: "📝", text: `Scored ${s.mastery}% on Chapter Quiz — Fractions & Decimals`, time: "2 days ago" },
+    { icon: "📚", text: `Completed micro-lesson: ${s.weakTopics[0] ?? "Equivalent Fractions"}`, time: "3 days ago" },
+    ...(s.risk === "high" ? [{ icon: "🎯", text: "Intervention plan created by Ms. Ayesha", time: "4 days ago" }] : []),
+    { icon: "✅", text: `Homework submitted (${s.homework}%)`, time: "5 days ago" },
+    { icon: "🟢", text: `Attendance this week: ${s.attendance}%`, time: "This week" },
+    { icon: "👁", text: `Teacher observation logged for ${first}`, time: "Last week" },
+  ];
 
   return (
     <div>
@@ -126,6 +135,20 @@ export default function StudentTwinView({
                 ))}
               </div>
             </div>
+          </SectionCard>
+
+          <SectionCard title="Activity Timeline" className="mt-6" action={<span className="text-xs text-gray-400">Recent</span>}>
+            <ol className="relative space-y-4 border-l border-gray-100 pl-5 dark:border-gray-800">
+              {timeline.map((e, i) => (
+                <li key={i} className="relative">
+                  <span className="absolute -left-[26px] flex size-6 items-center justify-center rounded-full bg-white text-sm dark:bg-gray-900">{e.icon}</span>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{e.text}</p>
+                    <span className="shrink-0 text-xs text-gray-400">{e.time}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </SectionCard>
         </div>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, ProgressBar, Avatar, Pill, Tone } from "@/components/school/ui";
 import { BarCompare } from "@/components/school/charts";
+import { teacherSlug } from "@/lib/mock";
 
 export const metadata: Metadata = { title: "Teaching Quality | School Intelligence System" };
 
@@ -46,13 +48,13 @@ export default function TeachingQualityPage() {
                   {TEACHERS.map((t) => (
                     <tr key={t.name} className="hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                       <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-2.5">
+                        <Link href={`/admin/teachers/${teacherSlug(t.name)}`} className="flex items-center gap-2.5 hover:text-brand-500">
                           <Avatar name={t.name} size={32} />
                           <div>
-                            <p className="font-medium text-gray-800 dark:text-white/90">{t.name}</p>
+                            <p className="font-medium text-gray-800 hover:text-brand-500 dark:text-white/90">{t.name}</p>
                             <p className="text-xs text-gray-400">{t.subject}</p>
                           </div>
-                        </div>
+                        </Link>
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-2"><ProgressBar className="w-20" value={t.coverage} tone={tone(t.coverage)} /><span className="text-xs text-gray-500">{t.coverage}%</span></div>
