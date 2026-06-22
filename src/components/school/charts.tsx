@@ -181,6 +181,53 @@ export function DonutChart({
   return <ReactApexChart options={options} series={series} type="donut" height={height} />;
 }
 
+/* ---- Tiny sparkline (inline SVG) --------------------------------- */
+export function Sparkline({ data, color = "#465fff", width = 88, height = 28 }: { data: number[]; color?: string; width?: number; height?: number }) {
+  if (!data.length) return null;
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * (width - 2) + 1;
+    const y = height - 2 - ((v - min) / range) * (height - 4);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  return (
+    <svg width={width} height={height} className="overflow-visible">
+      <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* ---- Scatter / quadrant (coverage vs outcome) -------------------- */
+export function ScatterPlot({
+  series,
+  xTitle,
+  yTitle,
+  height = 320,
+  colors = PALETTE,
+}: {
+  series: { name: string; data: { x: number; y: number; label?: string }[] }[];
+  xTitle?: string;
+  yTitle?: string;
+  height?: number;
+  colors?: string[];
+}) {
+  const options: ApexOptions = {
+    colors,
+    chart: { fontFamily: FONT, type: "scatter", height, toolbar: { show: false }, zoom: { enabled: false } },
+    grid: { borderColor: "#f1f1f4", strokeDashArray: 4, xaxis: { lines: { show: true } } },
+    xaxis: { min: 0, max: 100, tickAmount: 5, title: { text: xTitle, style: { color: "#98a2b3", fontWeight: 500 } }, labels: { style: { colors: "#98a2b3" } }, axisBorder: { show: false } },
+    yaxis: { min: 0, max: 100, tickAmount: 5, title: { text: yTitle, style: { color: "#98a2b3", fontWeight: 500 } }, labels: { style: { colors: "#98a2b3" } } },
+    markers: { size: 7, strokeWidth: 0 },
+    legend: { show: true, position: "bottom", fontFamily: FONT, markers: { strokeWidth: 0 } },
+    tooltip: { custom: ({ seriesIndex, dataPointIndex, w }) => {
+      const p = w.config.series[seriesIndex].data[dataPointIndex];
+      return `<div style="padding:6px 10px;font-size:12px"><strong>${p.label ?? ""}</strong><br/>Coverage ${p.x}% · Outcome ${p.y}%</div>`;
+    } },
+  };
+  return <ReactApexChart options={options} series={series} type="scatter" height={height} />;
+}
+
 /* ---- Simple CSS heatmap (topic mastery grid) --------------------- */
 export function MasteryHeatmap({
   rows,

@@ -262,6 +262,127 @@ export const INTERVENTION_CASE = {
   impact: { before: 48, after: 60, attendance: "+8%" },
 };
 
+/* ===== Principal Command Center (slide 37) — coordinated school-wide ===== */
+export const SCHOOL_KPIS = [
+  { label: "Overall School Performance", value: "78%", delta: "6%", up: true, tone: "brand", spark: [70, 72, 71, 74, 75, 76, 78] },
+  { label: "Board Exam Readiness", value: "81%", delta: "4%", up: true, tone: "success", spark: [74, 75, 77, 78, 79, 80, 81] },
+  { label: "Students At Risk", value: "124", delta: "12", up: false, tone: "error", spark: [142, 138, 136, 132, 130, 127, 124] },
+  { label: "Teaching Quality Index", value: "84%", delta: "5%", up: true, tone: "purple", spark: [76, 78, 79, 80, 82, 83, 84] },
+  { label: "Parent Engagement", value: "72%", delta: "3%", up: true, tone: "info", spark: [66, 67, 68, 69, 70, 71, 72] },
+  { label: "Intervention Success Rate", value: "69%", delta: "7%", up: true, tone: "warning", spark: [58, 60, 62, 64, 66, 68, 69] },
+];
+
+export const GRADE_SNAPSHOT = [
+  { gs: "Grade 6 A", teacher: "Ms. Ayesha", avg: 76, readiness: "On Track", atRisk: 16, quality: "Good", trend: [70, 72, 74, 76], up: true },
+  { gs: "Grade 6 B", teacher: "Ms. Priya", avg: 68, readiness: "Needs Focus", atRisk: 24, quality: "Fair", trend: [72, 70, 69, 68], up: false },
+  { gs: "Grade 7 A", teacher: "Mr. Idris", avg: 72, readiness: "On Track", atRisk: 18, quality: "Good", trend: [68, 70, 71, 72], up: true },
+  { gs: "Grade 7 B", teacher: "Ms. Lena", avg: 58, readiness: "Needs Focus", atRisk: 27, quality: "Fair", trend: [64, 62, 60, 58], up: false },
+  { gs: "Grade 8 A", teacher: "Ms. Ayesha", avg: 71, readiness: "On Track", atRisk: 15, quality: "Good", trend: [66, 68, 70, 71], up: true },
+  { gs: "Grade 8 B", teacher: "Ms. Priya", avg: 63, readiness: "Needs Focus", atRisk: 22, quality: "Fair", trend: [68, 66, 64, 63], up: false },
+  { gs: "Grade 9 A", teacher: "Mr. Omar", avg: 75, readiness: "On Track", atRisk: 13, quality: "Good", trend: [70, 72, 74, 75], up: true },
+  { gs: "Grade 10 A", teacher: "Ms. Lena", avg: 66, readiness: "Needs Focus", atRisk: 21, quality: "Fair", trend: [72, 70, 68, 66], up: false },
+];
+
+export const BOARD_MISSION = [
+  { subject: "Mathematics", icon: "🧮", readiness: 78, mock: "3 / 4", weakAlert: 5, action: "Needs Focus" },
+  { subject: "Science", icon: "🔬", readiness: 82, mock: "3 / 4", weakAlert: 4, action: "On Track" },
+  { subject: "English", icon: "📖", readiness: 85, mock: "4 / 4", weakAlert: 2, action: "On Track" },
+  { subject: "Urdu / Islamiat", icon: "📗", readiness: 74, mock: "3 / 4", weakAlert: 6, action: "Needs Focus" },
+];
+export const NEXT_MOCK = "May 24 – May 30, 2025";
+
+export const BOTTLENECKS = [
+  { label: "Missing Coverage Updates", sub: "Coverage gaps in lessons for Week 19", count: 11, icon: "📅" },
+  { label: "Pending Grading", sub: "Assessments pending grading", count: 23, icon: "📝" },
+  { label: "Weak Cohorts", sub: "Sections below target performance", count: 7, icon: "📉" },
+  { label: "Parent Non-Response", sub: "Summaries sent, no response", count: 31, icon: "📨" },
+  { label: "Intervention Cases Overdue", sub: "Cases past due for follow-up", count: 14, icon: "⏰" },
+];
+
+export const PIPELINE = [
+  { student: "Fatima Noor", gs: "Grade 6 B", risk: "high", concern: "Concept gaps in Math", last: "May 18 (68%)", action: "1:1 Math Support" },
+  { student: "Zara Ahmed", gs: "Grade 6 B", risk: "high", concern: "Reading Comprehension", last: "May 12 (54%)", action: "Reading Lab" },
+  { student: "Hira Ahmad", gs: "Grade 7 A", risk: "high", concern: "Algebra Foundations", last: "May 14 (52%)", action: "Math Intervention" },
+  { student: "Yusuf Ali", gs: "Grade 8 B", risk: "watch", concern: "Weak in Science", last: "May 17 (65%)", action: "Small Group Session" },
+  { student: "Bilal Rehman", gs: "Grade 10 A", risk: "watch", concern: "Word Problems", last: "May 13 (60%)", action: "Practice Clinic" },
+];
+export const PIPELINE_TABS = [
+  { label: "High Risk", count: 18 },
+  { label: "Medium Risk", count: 24 },
+  { label: "Active Plans", count: 54 },
+  { label: "Escalated", count: 6 },
+];
+
+export const PARENT_ENGAGEMENT = {
+  sent: 312, sentDelta: "18", open: 72, openDelta: "4%", response: 38, responseDelta: "6%", nonResponsive: 31, nonDelta: "5",
+  actions: [
+    { text: "Send follow-up reminders to 31 families", btn: "Send Now", toast: "Reminders sent to 31 families" },
+    { text: "Schedule parent connect for Grade 7 B", btn: "Schedule", toast: "Parent connect scheduled" },
+  ],
+};
+
+/* ===== Teaching Quality Analytics (slide 38) ===== */
+export const TQ_KPIS = [
+  { label: "Average Syllabus Coverage", value: "78%", delta: "6%", up: true, tone: "brand" },
+  { label: "On-Track Sections", value: "6 / 9", delta: "1", up: true, tone: "success" },
+  { label: "Teachers Needing Support", value: "3", delta: "1", up: false, tone: "warning" },
+  { label: "Average Board Readiness", value: "81%", delta: "4%", up: true, tone: "purple" },
+  { label: "Homework Checking Timeliness", value: "84%", delta: "7%", up: true, tone: "info" },
+  { label: "Classes Behind Plan", value: "4", delta: "1", up: true, tone: "error" },
+];
+export const TEACHER_QUALITY = [
+  { id: "ms-ayesha", name: "Ms. Ayesha", subject: "Mathematics", sections: 3, coverage: 88, mastery: 78, timeliness: 90, status: "Strong", trend: [72, 75, 76, 78], up: true },
+  { id: "mr-idris", name: "Mr. Idris", subject: "Science", sections: 2, coverage: 74, mastery: 72, timeliness: 83, status: "Stable", trend: [70, 71, 72, 72], up: true },
+  { id: "ms-lena", name: "Ms. Lena", subject: "English", sections: 3, coverage: 61, mastery: 64, timeliness: 56, status: "Support Needed", trend: [68, 66, 64, 61], up: false },
+  { id: "mr-omar", name: "Mr. Omar", subject: "Social Studies", sections: 2, coverage: 92, mastery: 84, timeliness: 92, status: "Strong", trend: [86, 88, 90, 92], up: true },
+  { id: "ms-priya", name: "Ms. Priya", subject: "Mathematics", sections: 2, coverage: 79, mastery: 74, timeliness: 81, status: "Stable", trend: [74, 76, 78, 79], up: true },
+];
+export const COVERAGE_OUTCOME = [
+  { name: "Strong", color: "#12b76a", data: TEACHER_QUALITY.filter((t) => t.status === "Strong").map((t) => ({ x: t.coverage, y: t.mastery, label: t.name })) },
+  { name: "Stable", color: "#465fff", data: TEACHER_QUALITY.filter((t) => t.status === "Stable").map((t) => ({ x: t.coverage, y: t.mastery, label: t.name })) },
+  { name: "Support Needed", color: "#f04438", data: TEACHER_QUALITY.filter((t) => t.status === "Support Needed").map((t) => ({ x: t.coverage, y: t.mastery, label: t.name })) },
+];
+export const KEY_RISKS = [
+  { text: "Grade 7 B English behind plan by 3 weeks", sub: "Syllabus coverage at 52% vs plan 75%", level: "High" },
+  { text: "Grade 10 A board readiness low", sub: "Board readiness at 48% (target 75%+)", level: "High" },
+  { text: "Homework checking delayed in English", sub: "Timeliness at 56%, impacting retention", level: "Medium" },
+  { text: "Grade 8 B has weak SLO completion", sub: "SLO completion at 41% (target 70%+)", level: "Medium" },
+  { text: "Math classes show strong improvement", sub: "Syllabus & outcomes improving consistently", level: "Positive" },
+];
+export const SLO_MATRIX = {
+  subjects: ["Maths", "Science", "English", "Social", "Urdu"],
+  rows: [
+    { section: "10 A", v: [88, 72, 81, 76, 90], avg: 81 },
+    { section: "10 B", v: [52, 49, 68, 62, 75], avg: 61 },
+    { section: "9 A", v: [81, 65, 79, 72, 87], avg: 77 },
+    { section: "9 B", v: [71, 61, 73, 67, 80], avg: 70 },
+    { section: "8 A", v: [82, 70, 74, 77, 88], avg: 78 },
+    { section: "8 B", v: [54, 46, 60, 41, 71], avg: 54 },
+  ],
+};
+export const TQ_COMPONENTS = [
+  { label: "Syllabus Pace", sub: "Actual vs planned syllabus coverage", value: 78, delta: "6%" },
+  { label: "SLO Completion", sub: "Completion of learning outcomes", value: 72, delta: "5%" },
+  { label: "Student Outcome Growth", sub: "Improvement in mastery over time", value: 71, delta: "4%" },
+  { label: "Assessment Quality", sub: "Quality & alignment of assessments", value: 68, delta: "3%" },
+  { label: "Homework Follow-up", sub: "Timeliness of checking & feedback", value: 84, delta: "7%" },
+  { label: "Attendance & Consistency", sub: "Class attendance & instructional time", value: 79, delta: "5%" },
+];
+export const TQ_OVERALL = 78;
+export const COORD_ACTIONS = [
+  { text: "Schedule academic support meeting with Ms. Lena (English)", level: "High" },
+  { text: "Assign remedial revision block for Grade 10 A", level: "High" },
+  { text: "Review syllabus pacing for Grade 7 B", level: "Medium" },
+  { text: "Observe English class next week", level: "Medium" },
+  { text: "Share best practice from Mr. Omar with other departments", level: "Low" },
+];
+export const TQ_OBSERVATIONS = [
+  { text: "Observed strong questioning in Math 6 A", who: "Ms. Ayesha", when: "May 12, 9:15 AM" },
+  { text: "SLO discussions effective in Science 7 A", who: "Mr. Idris", when: "May 12, 8:35 AM" },
+  { text: "Homework feedback delayed in English 8 C", who: "Ms. Lena", when: "May 11, 3:20 PM" },
+  { text: "Lab engagement low in Science 7 B", who: "Mr. Idris", when: "May 11, 11:45 AM" },
+];
+
 /* ---- Canonical teachers (for Teacher 360 profiles) ---- */
 export type TeacherProfile = {
   id: string; name: string; subject: string;

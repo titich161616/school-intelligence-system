@@ -18,7 +18,7 @@ export default function ReadinessPage() {
       <PageHeader title="Board Readiness Engine" subtitle="Predicts board-exam readiness from SLO mastery, mock exams, coverage and pacing." badge={<Pill tone="purple">Predictive</Pill>} />
 
       <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <MetricCard tone="brand" label="Predicted Readiness" value="73%" delta={{ value: "4%", up: true }} sub="Term-end projection" />
+        <MetricCard tone="brand" label="Predicted Readiness" value="81%" delta={{ value: "4%", up: true }} sub="Board-exam projection" />
         <MetricCard tone="success" label="On Track for A*–B" value="62%" sub="Of cohort" />
         <MetricCard tone="warning" label="Borderline (C/D)" value="22%" sub="Need a push" />
         <MetricCard tone="error" label="At Risk (E/U)" value="5%" sub="Priority support" />
@@ -63,7 +63,7 @@ export default function ReadinessPage() {
         <div className="col-span-12 xl:col-span-5">
           <SectionCard title="Readiness Score">
             <div className="flex flex-col items-center">
-              <Donut value={73} label="Ready" tone="success" size={150} />
+              <Donut value={81} label="Ready" tone="success" size={150} />
               <p className="mt-3 text-center text-xs text-gray-400">SLO mastery + mock accuracy + pacing</p>
             </div>
           </SectionCard>

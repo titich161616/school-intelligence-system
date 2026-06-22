@@ -25,7 +25,7 @@ export default function AdminCommandCenter() {
         <MetricCard tone="brand" label="Teaching Quality" value="78%" delta={{ value: "3%", up: true }} sub="School-wide index" />
         <MetricCard tone="warning" label="Syllabus On-Track" value="71%" delta={{ value: "2%", up: false }} sub="4 of 9 grades behind" />
         <MetricCard tone="error" label="Active Risks" value="124" delta={{ value: "12", up: false }} sub="Students flagged" />
-        <MetricCard tone="success" label="Exam Readiness" value="73%" delta={{ value: "5%", up: true }} sub="Predicted, term-end" />
+        <MetricCard tone="success" label="Exam Readiness" value="81%" delta={{ value: "5%", up: true }} sub="Board-exam projection" />
       </div>
 
       <div className="mt-6 grid grid-cols-12 gap-6">
