@@ -178,6 +178,36 @@ export const GRADE_PERF = [
   { grade: "Grade 10", coverage: 75, mastery: 73, readiness: 70 },
 ];
 
+/* ---- Daily Operations — teacher activity visibility for leadership ---- */
+export type ActivityType = "coverage" | "assessment" | "grading" | "attendance" | "observation" | "lesson" | "intervention";
+export type ActivityEvent = { id: string; teacher: string; type: ActivityType; action: string; time: string };
+
+export const ACTIVITY_ICON: Record<ActivityType, string> = {
+  coverage: "📘", assessment: "📝", grading: "✅", attendance: "🟢", observation: "👁", lesson: "📚", intervention: "🎯",
+};
+
+export const ACTIVITY_SEED: ActivityEvent[] = [
+  { id: "ev1", teacher: "Mr. Omar", type: "attendance", action: "Took attendance for Grade 9 Social Studies", time: "9:25 AM" },
+  { id: "ev2", teacher: "Mr. Idris", type: "grading", action: "Approved 18 results — Grade 7 Science", time: "9:20 AM" },
+  { id: "ev3", teacher: "Ms. Ayesha", type: "coverage", action: "Updated coverage — Grade 6 Math (Fractions & Decimals)", time: "8:40 AM" },
+  { id: "ev4", teacher: "Ms. Priya", type: "assessment", action: "Created a quiz — Grade 6 Math", time: "8:30 AM" },
+  { id: "ev5", teacher: "Ms. Ayesha", type: "grading", action: "Graded 24 submissions — Chapter Quiz", time: "8:15 AM" },
+  { id: "ev6", teacher: "Mr. Omar", type: "lesson", action: "Submitted weekly lesson plan", time: "8:05 AM" },
+  { id: "ev7", teacher: "Ms. Ayesha", type: "observation", action: "Logged observation — Fatima Noor", time: "Yesterday 3:10 PM" },
+];
+
+export type TeacherDaily = {
+  name: string; subject: string; coverage: boolean; attendance: boolean;
+  gradingPending: number; lessonPlan: boolean; lastActive: string; flag?: string;
+};
+export const TEACHER_DAILY: TeacherDaily[] = [
+  { name: "Ms. Ayesha", subject: "Mathematics", coverage: true, attendance: true, gradingPending: 2, lessonPlan: true, lastActive: "Today, 8:40 AM" },
+  { name: "Ms. Lena", subject: "English", coverage: false, attendance: true, gradingPending: 6, lessonPlan: false, lastActive: "Yesterday", flag: "No coverage logged · grading 3 days overdue" },
+  { name: "Mr. Omar", subject: "Social Studies", coverage: true, attendance: true, gradingPending: 0, lessonPlan: true, lastActive: "Today, 9:25 AM" },
+  { name: "Ms. Priya", subject: "Mathematics", coverage: true, attendance: false, gradingPending: 1, lessonPlan: true, lastActive: "Today, 8:55 AM", flag: "Attendance not taken yet" },
+  { name: "Mr. Idris", subject: "Science", coverage: true, attendance: true, gradingPending: 0, lessonPlan: true, lastActive: "Today, 9:20 AM" },
+];
+
 /* ---- Messaging (coherent across roles) --------------------------- */
 export type ChatMsg = { from: "me" | "them"; text: string; time: string };
 export type Conversation = {

@@ -74,6 +74,7 @@ const Icons = {
   compare: I(<><path d="M5 21V8M12 21V4M19 21v-9" /><path d="M3 21h18" /></>),
   branches: I(<><rect x="3" y="11" width="18" height="10" rx="1.5" /><path d="M7 11V7h10v4M12 7V4M9 16h6" /></>),
   finance: I(<><path d="M3 3v18h18" /><path d="m7 14 3-3 3 2 4-6" /><circle cx="20" cy="7" r="1" /></>),
+  operations: I(<><path d="M3 12h4l2 5 4-10 2 5h6" /><circle cx="12" cy="12" r="9" /></>),
 };
 
 /* ---- Role definitions --------------------------------------------- */
@@ -127,6 +128,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         title: "Command",
         items: [
           { name: "Command Center", path: "/admin", icon: Icons.command },
+          { name: "Daily Operations", path: "/admin/operations", icon: Icons.operations },
           { name: "Teaching Quality", path: "/admin/teaching-quality", icon: Icons.quality },
           { name: "Interventions", path: "/admin/interventions", icon: Icons.intervention },
           { name: "Analytics & Readiness", path: "/admin/analytics", icon: Icons.analytics },
@@ -211,6 +213,7 @@ export const ROLES: Record<Role, RoleConfig> = {
         title: "Leadership",
         items: [
           { name: "Command Center", path: "/principal", icon: Icons.command },
+          { name: "Daily Operations", path: "/principal/operations", icon: Icons.operations },
           { name: "Comparisons", path: "/principal/comparisons", icon: Icons.compare },
           { name: "Teacher Performance", path: "/principal/teachers", icon: Icons.performance },
           { name: "Wellbeing Trends", path: "/principal/wellbeing", icon: Icons.wellbeing },

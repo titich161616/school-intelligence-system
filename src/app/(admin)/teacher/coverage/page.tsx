@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { PageHeader, SectionCard, Avatar, Pill } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
+import { useActivity } from "@/components/school/ActivityStore";
 import { STUDENTS } from "@/lib/mock";
 
 const CHAPTERS: Record<string, { name: string; on: boolean }[]> = {
@@ -32,6 +33,7 @@ export default function CoveragePage() {
   const chapterKeys = Object.keys(CHAPTERS);
   const [chapter, setChapter] = useState(chapterKeys[0]);
   const [subs, setSubs] = useState(CHAPTERS[chapterKeys[0]]);
+  const { log } = useActivity();
   const changeChapter = (c: string) => { setChapter(c); setSubs(CHAPTERS[c]); };
   const toggle = (i: number) => setSubs((p) => p.map((s, idx) => (idx === i ? { ...s, on: !s.on } : s)));
   const students = STUDENTS.slice(0, 6);
@@ -44,7 +46,7 @@ export default function CoveragePage() {
         actions={
           <div className="flex items-center gap-2">
             <ActionButton toast="Draft saved" tone="info" className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Save Draft</ActionButton>
-            <ActionButton toast="Coverage & student signals saved" className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Save Coverage &amp; Signals</ActionButton>
+            <ActionButton toast="Coverage & student signals saved" onClick={() => log({ teacher: "Ms. Ayesha", type: "coverage", action: `Updated coverage — Grade 6 Math (${chapter.replace(/^Chapter \d+ — /, "")})` })} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Save Coverage &amp; Signals</ActionButton>
           </div>
         }
       />

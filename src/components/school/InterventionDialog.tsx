@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { useInterventions } from "@/components/school/InterventionsStore";
+import { useActivity } from "@/components/school/ActivityStore";
 import { useToast } from "@/components/school/Toast";
 
 const inputCls =
@@ -23,6 +24,7 @@ export function InterventionDialog({
   suggested?: string[];
 }) {
   const { add } = useInterventions();
+  const { log } = useActivity();
   const { show } = useToast();
   const [riskState, setRisk] = useState(risk);
   const [owner, setOwner] = useState("Ms. Ayesha");
@@ -31,6 +33,7 @@ export function InterventionDialog({
 
   const save = () => {
     add({ student, risk: riskState, reason: reasonState, action: plan, owner, status: "Open" });
+    log({ teacher: owner, type: "intervention", action: `Created intervention plan — ${student}` });
     show(`Intervention plan created for ${student.split(" ")[0]} — sent to the Coordinator`);
     onClose();
   };

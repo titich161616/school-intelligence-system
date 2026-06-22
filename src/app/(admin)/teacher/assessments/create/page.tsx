@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { PageHeader, SectionCard, Pill } from "@/components/school/ui";
 import { ActionButton, useToast } from "@/components/school/Toast";
 import { useAssessments } from "@/components/school/AssessmentsStore";
+import { useActivity } from "@/components/school/ActivityStore";
 import { DonutChart } from "@/components/school/charts";
 import { ASSESSMENT_CLASSES, ASSESSMENT_TYPES, QType, Assessment } from "@/lib/mock";
 
@@ -40,6 +41,7 @@ const selCls = "w-full rounded-lg border border-gray-200 bg-transparent px-3 py-
 export default function CreateAssessment() {
   const router = useRouter();
   const { add } = useAssessments();
+  const { log } = useActivity();
   const { show } = useToast();
 
   const [step, setStep] = useState(1);
@@ -88,6 +90,7 @@ export default function CreateAssessment() {
       type, status: "scheduled", date: dateLabel, questions: questions.length, marks: totalMarks, submissions: 0, avg: null,
     };
     add(newA);
+    log({ teacher: "Ms. Ayesha", type: "assessment", action: `Created ${type.toLowerCase()} — ${cls.label}` });
     show("Assessment created & scheduled");
     router.push("/teacher/assessments");
   };
