@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Pill } from "@/components/school/ui";
 import ParentSummary from "@/components/school/ParentSummary";
-import { LineTrend, MasteryHeatmap } from "@/components/school/charts";
-import { HEATMAP_ROWS, SYLLABUS } from "@/lib/mock";
+import { LineTrend, MasteryHeatmap, RadarMastery, BarCompare } from "@/components/school/charts";
+import { HEATMAP_ROWS, SYLLABUS, MASTERY_TOPICS } from "@/lib/mock";
 
 export const metadata: Metadata = { title: "Parent Dashboard | School Intelligence System" };
 
@@ -32,7 +32,16 @@ export default function ParentDashboard() {
 
       <div className="mt-6 grid grid-cols-12 gap-6">
         <div className="col-span-12 xl:col-span-8">
-          <SectionCard title="Performance Trend" action={<span className="text-xs text-gray-400">Last 6 assessments</span>}>
+          <div className="grid gap-6 md:grid-cols-2">
+            <SectionCard title="Learning Profile">
+              <RadarMastery categories={MASTERY_TOPICS} series={[{ name: "Ayesha", data: [58, 68, 85, 78, 70, 55] }, { name: "Class avg", data: [70, 68, 80, 75, 72, 60] }]} height={250} />
+            </SectionCard>
+            <SectionCard title="Subject Mastery">
+              <BarCompare categories={["Math", "Science", "English", "Social"]} series={[{ name: "Mastery", data: [74, 86, 69, 81] }]} colors={["#465fff"]} horizontal height={250} />
+            </SectionCard>
+          </div>
+
+          <SectionCard title="Performance Trend" className="mt-6" action={<span className="text-xs text-gray-400">Last 6 assessments</span>}>
             <LineTrend categories={["Mar", "Apr", "Apr", "May", "May", "Jun"]} series={[{ name: "Ayesha", data: [62, 65, 68, 70, 74, 78] }, { name: "Class avg", data: [68, 69, 70, 71, 72, 73] }]} height={260} />
           </SectionCard>
 
