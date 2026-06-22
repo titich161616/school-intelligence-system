@@ -9,5 +9,5 @@ export default async function AdminStudentTwin({ params }: { params: Promise<{ i
   const { id } = await params;
   const s = STUDENTS.find((x) => x.id === id);
   if (!s) return notFound();
-  return <StudentTwinView s={s} backHref="/admin/students" />;
+  return <StudentTwinView s={s} backHref="/admin/students" links={{ lesson: "/admin/interventions", practice: "/admin/interventions", message: "/admin/messages" }} />;
 }

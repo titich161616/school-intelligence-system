@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
 import { LineTrend } from "@/components/school/charts";
@@ -57,7 +58,7 @@ export default function ReportsPage() {
           <SectionCard title="Students Needing Attention">
             <div className="space-y-3">
               {attention.map((s) => (
-                <div key={s.id} className="flex items-center justify-between">
+                <Link key={s.id} href={`/teacher/students/${s.id}`} className="flex items-center justify-between rounded-lg px-1 py-1 transition hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                   <div className="flex items-center gap-3">
                     <Avatar name={s.name} src={s.avatar} size={32} />
                     <div>
@@ -65,8 +66,8 @@ export default function ReportsPage() {
                       <p className="text-xs text-gray-400">{s.weakTopics.join(", ") || "Engagement"}</p>
                     </div>
                   </div>
-                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Next: small group</span>
-                </div>
+                  <span className="text-xs font-medium text-brand-500">View →</span>
+                </Link>
               ))}
             </div>
           </SectionCard>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader, MetricCard, SectionCard, Avatar, Pill, Tone } from "@/components/school/ui";
 import { ActionButton } from "@/components/school/Toast";
 import { INTERVENTIONS } from "@/lib/mock";
@@ -40,10 +41,10 @@ export default function InterventionsPage() {
               {INTERVENTIONS.map((it) => (
                 <tr key={it.student} className="hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                   <td className="px-4 py-3.5">
-                    <div className="flex items-center gap-2.5">
+                    <Link href={`/admin/students/${it.student.toLowerCase().replace(/\s+/g, "-")}`} className="flex items-center gap-2.5 hover:text-brand-500">
                       <Avatar name={it.student} size={32} />
-                      <span className="font-medium text-gray-800 dark:text-white/90">{it.student}</span>
-                    </div>
+                      <span className="font-medium text-gray-800 hover:text-brand-500 dark:text-white/90">{it.student}</span>
+                    </Link>
                   </td>
                   <td className="px-4 py-3.5"><Pill tone={it.risk === "high" ? "error" : "warning"}>{it.risk}</Pill></td>
                   <td className="px-4 py-3.5 text-gray-600 dark:text-gray-300">{it.reason}</td>

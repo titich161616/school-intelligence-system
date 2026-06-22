@@ -80,8 +80,8 @@ export type Assessment = {
 };
 
 export const ASSESSMENTS: Assessment[] = [
-  { id: "a1", title: "Fractions & Decimals — Chapter Quiz", cls: "Grade 6 Math", type: "Chapter Quiz", status: "grading", date: "May 14, 2026", questions: 10, marks: 20, submissions: 24, avg: null },
-  { id: "a2", title: "Photosynthesis — Concept Check", cls: "Grade 7 Science", type: "Weekly Quiz", status: "completed", date: "May 12, 2026", questions: 8, marks: 16, submissions: 28, avg: 76 },
+  { id: "a2", title: "Photosynthesis — Chapter Quiz", cls: "Grade 7 Science", type: "Chapter Quiz", status: "grading", date: "May 16, 2026", questions: 8, marks: 16, submissions: 24, avg: null },
+  { id: "a1", title: "Fractions & Decimals — Chapter Quiz", cls: "Grade 6 Math", type: "Chapter Quiz", status: "completed", date: "May 14, 2026", questions: 10, marks: 20, submissions: 24, avg: 74 },
   { id: "a3", title: "Ratio & Proportion — Practice Set", cls: "Grade 6 Math", type: "Practice", status: "scheduled", date: "May 20, 2026", questions: 12, marks: 24, submissions: 0, avg: null },
   { id: "a4", title: "Reading Comprehension — Unit 3", cls: "Grade 8 English", type: "Chapter Quiz", status: "live", date: "May 16, 2026", questions: 9, marks: 18, submissions: 11, avg: null },
   { id: "a5", title: "Whole Numbers — Diagnostic", cls: "Grade 6 Math", type: "Diagnostic", status: "completed", date: "May 6, 2026", questions: 15, marks: 30, submissions: 31, avg: 71 },

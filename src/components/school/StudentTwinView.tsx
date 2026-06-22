@@ -9,12 +9,20 @@ export default function StudentTwinView({
   s,
   backHref,
   headerActions,
+  links,
 }: {
   s: Student;
   backHref: string;
   headerActions?: React.ReactNode;
+  links?: { lesson: string; practice: string; message: string };
 }) {
+  const L = links ?? { lesson: "/teacher/lesson-support", practice: "/teacher/lesson-support", message: "/teacher/messages" };
   const radar = [Math.max(40, s.mastery - 20), s.mastery - 10, 85, 78, 70, Math.max(35, s.mastery - 25)];
+  const recommended = [
+    { icon: "📘", text: "Assign Fractions micro-lesson pathway", href: L.lesson },
+    { icon: "✏️", text: "Targeted practice set — 15 min/day", href: L.practice },
+    { icon: "📞", text: "Share progress with parent before PTM", href: L.message },
+  ];
 
   return (
     <div>
@@ -36,7 +44,7 @@ export default function StudentTwinView({
         <div className="flex gap-2">
           {headerActions ?? (
             <>
-              <ActionButton toast={`Micro-lesson pathway assigned to ${s.name.split(" ")[0]}`} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Assign Micro-Lessons</ActionButton>
+              <Link href={L.lesson} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Assign Micro-Lessons</Link>
               <ActionButton toast={`Intervention created for ${s.name.split(" ")[0]}`} className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Create Intervention</ActionButton>
             </>
           )}
@@ -140,9 +148,15 @@ export default function StudentTwinView({
           </SectionCard>
 
           <SectionCard title="Recommended Actions">
-            <ul className="space-y-3 text-sm">
-              {[["📘", "Assign Fractions micro-lesson pathway"], ["✏️", "Targeted practice set — 15 min/day"], ["📞", "Share progress with parent before PTM"]].map(([i, t]) => (
-                <li key={t} className="flex gap-3"><span>{i}</span><span className="text-gray-700 dark:text-gray-300">{t}</span></li>
+            <ul className="space-y-2 text-sm">
+              {recommended.map((r) => (
+                <li key={r.text}>
+                  <Link href={r.href} className="flex items-center gap-3 rounded-lg border border-gray-100 p-2.5 transition hover:border-brand-200 hover:bg-brand-25 dark:border-gray-800 dark:hover:bg-brand-500/10">
+                    <span>{r.icon}</span>
+                    <span className="flex-1 text-gray-700 dark:text-gray-300">{r.text}</span>
+                    <span className="text-brand-500">→</span>
+                  </Link>
+                </li>
               ))}
             </ul>
           </SectionCard>

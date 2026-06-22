@@ -64,7 +64,7 @@ export default function AdminCommandCenter() {
           <SectionCard title="Priority Interventions" action={<Link href="/admin/interventions" className="text-sm font-medium text-brand-500">View all</Link>}>
             <div className="space-y-3">
               {INTERVENTIONS.slice(0, 4).map((it) => (
-                <div key={it.student} className="flex items-center justify-between">
+                <Link key={it.student} href={`/admin/students/${it.student.toLowerCase().replace(/\s+/g, "-")}`} className="flex items-center justify-between rounded-lg px-1 py-1 transition hover:bg-gray-50 dark:hover:bg-white/[0.02]">
                   <div className="flex items-center gap-3">
                     <Avatar name={it.student} size={32} />
                     <div>
@@ -73,7 +73,7 @@ export default function AdminCommandCenter() {
                     </div>
                   </div>
                   <Pill tone={it.risk === "high" ? "error" : "warning"}>{it.risk}</Pill>
-                </div>
+                </Link>
               ))}
             </div>
           </SectionCard>
