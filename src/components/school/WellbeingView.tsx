@@ -21,7 +21,7 @@ export default function WellbeingView({
         <MetricCard tone="brand" label="Confidence" value={`${WELLBEING.confidence}%`} delta={{ value: "3%", up: true }} />
         <MetricCard tone="warning" label="Motivation" value={`${WELLBEING.motivation}%`} delta={{ value: "6%", up: false }} />
         <MetricCard tone="success" label="Engagement" value={`${WELLBEING.engagement}%`} delta={{ value: "2%", up: true }} />
-        <MetricCard tone={riskTone} label="Academic Stress" value={`${WELLBEING.academicStress}%`} sub={`Academic risk: ${WELLBEING.risk}`} delta={{ value: "3%", up: false }} />
+        <MetricCard tone={riskTone} label="Academic Risk" value={WELLBEING.risk} sub={`Stress index ${WELLBEING.academicStress}% · trending down`} />
       </div>
 
       <div className="mt-6 grid grid-cols-12 gap-6">
