@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader, MetricCard, SectionCard, ProgressBar, Avatar, Pill, Tone } from "@/components/school/ui";
-import { ActionButton } from "@/components/school/Toast";
+import GenerateMeritList from "@/components/school/GenerateMeritList";
 import { APPLICANTS, ADMISSION_PIPELINE } from "@/lib/mock";
 
 export const metadata: Metadata = { title: "Admission Intelligence | School Intelligence System" };
@@ -13,7 +13,7 @@ export default function AdmissionsPage() {
       <PageHeader
         title="Admission Intelligence"
         subtitle="Applications, tests, interviews and eligibility — with AI suitability and risk scoring."
-        actions={<ActionButton toast="Merit list generated" className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600">Generate Merit List</ActionButton>}
+        actions={<GenerateMeritList />}
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
