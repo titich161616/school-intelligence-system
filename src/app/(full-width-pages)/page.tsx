@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -5,6 +6,14 @@ export const metadata: Metadata = {
   title: "School Intelligence System — AI-native learning platform for schools",
   description:
     "Turn daily school activity into timely academic intelligence. Earlier problem detection, less teacher workload, better-informed parents, and smarter academic decisions.",
+};
+
+/* Royalty-free imagery (Unsplash License — free for commercial use).
+   Swap any URL here to change the landing photos. */
+const PHOTOS = {
+  classroom: "https://images.unsplash.com/photo-1758270704524-596810e891b5?auto=format&fit=crop&w=1200&q=70",
+  indianClass: "https://images.unsplash.com/photo-1709290749293-c6152a187b14?auto=format&fit=crop&w=800&q=70",
+  group: "https://images.unsplash.com/photo-1777289048389-4c763fd65864?auto=format&fit=crop&w=800&q=70",
 };
 
 /* ---- small inline icon helper ---- */
@@ -217,6 +226,37 @@ export default function Landing() {
                 <p className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">{s.d}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BUILT FOR THE REGION — real photos */}
+      <section className="mx-auto max-w-7xl px-5 py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-500">Built for the region</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Made for classrooms across the Middle East &amp; South Asia</h2>
+            <p className="mt-4 text-lg text-gray-500 dark:text-gray-400">
+              From Riyadh to Karachi to Mumbai — designed for how real schools teach. Multilingual-ready, aligned to regional curricula and exam boards, and built to keep teachers, parents and leadership on the same page.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Arabic & RTL-ready interface",
+                "Aligned to regional curricula and board-exam readiness",
+                "Parent communication in local languages",
+                "Works smoothly on low-bandwidth connections",
+              ].map((x) => (
+                <li key={x} className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                  <span className="flex size-6 items-center justify-center rounded-full bg-success-50 text-sm text-success-600 dark:bg-success-500/15">✓</span>
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <img src={PHOTOS.classroom} alt="Students learning together in a bright classroom" loading="lazy" className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg" />
+            <img src={PHOTOS.indianClass} alt="A full classroom of students at their desks" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <img src={PHOTOS.group} alt="A group of educators together" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>
